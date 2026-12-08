@@ -6,7 +6,7 @@ A responsive, minimal personal portfolio built with plain HTML, CSS, and JavaScr
 
 Use the link below to get to the main page: 
 
-https://houstontristin-oss.github.io/ProfessionalWebsite/index.html
+https://houstontristin-oss.github.io/ProfessionalWebsite/
 
 
 ## Run it locally on macOS
