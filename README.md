@@ -2,6 +2,12 @@
 
 A responsive, minimal personal portfolio built with plain HTML, CSS, and JavaScript.
 
+## Now that Github Pages are in order
+
+Use the link below to get to the main page: 
+https://houstontristin-oss.github.io/ProfessionalWebsite/index.html
+
+
 ## Run it locally on macOS
 
 1. Unzip the project.
@@ -36,14 +42,4 @@ Update the About copy and skill list so they reflect your current experience acc
 
 ## Structure
 
-- `index.html` — content and page structure
-- `styles.css` — visual system, responsive layout, motion
-- `script.js` — reveal transitions, mobile menu, scroll progress, back-to-top
-- `assets/` — add your resume and future images here
 
-## Design notes
-
-- Warm off-white canvas, near-black typography, muted gray surfaces, restrained orange accent.
-- Large editorial typography inspired by the reference image.
-- Responsive layout and reduced-motion support.
-- No dependencies; all interactions are lightweight browser-native JavaScript.
