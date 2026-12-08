@@ -1,143 +1,184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ef">
-  <meta name="description" content="Tristin — computer science graduate, developer, and curious builder based in Vermont.">
-  <title>Tristin — Developer & Builder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Tristin's software development portfolio. Explore projects, technical skills, and professional experience.">
+
+    <title>Tristin | Software Developer</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/main.js" defer></script>
 </head>
+
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="wordmark" href="#top" aria-label="Tristin, back to top">t<span>.</span></a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#stack">Toolkit</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="availability" href="#contact"><span class="status-dot"></span> Open to opportunities</a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">TRISTIN<span>.</span></a>
+
+            <button class="menu-toggle" aria-label="Toggle navigation"
+                    aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="#contact" class="nav-contact">Let's Talk <span>↗</span></a></li>
+            </ul>
+        </nav>
     </header>
 
-    <main id="top">
-      <section class="hero section-wrap">
-        <div class="eyebrow reveal"><span class="eyebrow-line"></span> DEVELOPER · DESIGN-MINDED · VERMONT</div>
-        <h1 class="hero-title reveal">Thoughtful code.<br><span>Clear experiences.</span></h1>
-        <div class="hero-bottom reveal">
-          <p class="hero-copy">I’m Tristin — a computer science graduate who enjoys turning complex ideas into useful, intuitive things. I care about how it works, and just as much about how it feels.</p>
-          <a class="round-link" href="#work" aria-label="Explore selected work"><span>↓</span></a>
-        </div>
-        <div class="hero-meta reveal">
-          <span>BASED IN VERMONT, USA</span>
-          <span class="meta-center">BUILDING WITH INTENTION</span>
-          <span>AVAILABLE · 2026</span>
-        </div>
-      </section>
+    <main>
 
-      <section class="work section-wrap" id="work">
-        <div class="section-heading reveal">
-          <div><span class="section-index">01 / SELECTED WORK</span><h2>Things I’m making<span class="accent">.</span></h2></div>
-          <p>A few projects, experiments, and ideas.<br>More in progress.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card project-feature reveal">
-            <a class="project-visual visual-drac" href="#contact" aria-label="Ask me about Dracclivity">
-              <div class="visual-top"><span>01 — GAME DEVELOPMENT</span><span>IN PROGRESS ↗</span></div>
-              <div class="dragon-mark" aria-hidden="true">
-                <svg viewBox="0 0 520 250" role="img"><path d="M58 174c53-12 71-61 130-63 37-1 55 21 87 14 34-7 48-44 94-44 31 0 55 17 93 10-18 21-37 31-62 34 14 10 33 13 57 9-32 25-73 29-112 16-35 25-81 28-122 12-38 28-93 29-132 7-16 8-34 10-57 5 18-10 30-15 42-19l-18-1z"/><path d="M354 79l30-45 10 52M402 87l43-31-5 44" class="dragon-detail"/></svg>
-              </div>
-              <div class="visual-caption"><span>DRACCLIVITY</span><span>2D PLATFORMER / GODOT</span></div>
-            </a>
-            <div class="project-info">
-              <div><h3>Dracclivity</h3><p>A precision platformer about growth, exploration, and the climb toward something bigger.</p></div>
-              <span class="project-arrow">↗</span>
+        <section class="hero container">
+
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    COMPUTER SCIENCE GRADUATE
+                </span>
+
+                <h1>
+                    Building things.<br>
+                    Solving problems.<br>
+                    <span>Moving forward.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I'm Tristin, a Vermont-based developer with a background
+                    in computer science and a passion for building useful,
+                    creative, and thoughtfully designed technology.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="projects.html" class="button button-primary">
+                        Explore My Projects <span>↗</span>
+                    </a>
+
+                    <a href="resume.html" class="button button-secondary">
+                        View My Resume
+                    </a>
+                </div>
             </div>
-            <div class="tag-row"><span>GODOT</span><span>GDSCRIPT</span><span>GAME DESIGN</span></div>
-          </article>
 
-          <article class="project-card reveal">
-            <a class="project-visual visual-interface" href="#contact" aria-label="Discuss frontend experiments">
-              <div class="visual-top"><span>02 — FRONTEND</span><span>EXPLORATION ↗</span></div>
-              <div class="mini-window">
-                <div class="mini-window-bar"><i></i><i></i><i></i><span>interface.study</span></div>
-                <div class="mini-window-body"><div class="mini-label">A LITTLE LESS, BUT BETTER.</div><div class="mini-big">Make it<br><em>feel simple.</em></div><div class="mini-lines"><b></b><b></b><b></b></div><div class="mini-button">Explore <span>↗</span></div></div>
-              </div>
-              <div class="visual-caption"><span>INTERFACE STUDIES</span><span>UI / UX</span></div>
-            </a>
-            <div class="project-info">
-              <div><h3>Interface studies</h3><p>Small explorations in layout, interaction, typography, and the details that make products feel effortless.</p></div>
-              <span class="project-arrow">↗</span>
+            <div class="hero-visual">
+                <div class="visual-frame">
+                    <div class="visual-top">
+                        <span>SELECTED WORK</span>
+                        <span>001 — 002</span>
+                    </div>
+
+                    <img
+                        src="assets/images/dracclivity/cover.png"
+                        alt="Dracclivity game artwork"
+                        class="hero-art"
+                    >
+
+                    <div class="visual-bottom">
+                        <div>
+                            <span class="visual-label">CURRENTLY BUILDING</span>
+                            <h2>Dracclivity</h2>
+                        </div>
+                        <span class="visual-arrow">↗</span>
+                    </div>
+                </div>
+
+                <div class="hero-decoration">01 / 26</div>
             </div>
-            <div class="tag-row"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div>
-          </article>
-        </div>
-        <div class="work-note reveal"><span class="note-star">✳</span><p>This portfolio is a work in progress, too. I’ll keep adding projects as I build, learn, and refine.</p></div>
-      </section>
 
-      <section class="about section-wrap" id="about">
-        <div class="section-heading reveal">
-          <div><span class="section-index">02 / A LITTLE ABOUT ME</span><h2>Curious by nature<span class="accent">.</span></h2></div>
-        </div>
-        <div class="about-layout">
-          <div class="about-statement reveal">I like solving problems, learning how things fit together, and making the result feel <em>human.</em></div>
-          <div class="about-detail reveal">
-            <p>I’m a Vermont-based developer with a background in Computer Science and Information Systems. I’m drawn to the intersection of software, design, and practical problem-solving — building things that are useful without making them harder than they need to be.</p>
-            <p>Outside of code, I’m usually working on a game idea, getting outside for a run, exploring somewhere new, or finding inspiration in the small details of everyday life.</p>
-            <a class="text-link" href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">VIEW MY RESUME <span>↗</span></a>
-          </div>
-        </div>
-        <div class="about-strip reveal">
-          <div><span class="strip-number">01</span><span>Always learning</span></div>
-          <div><span class="strip-number">02</span><span>People-first thinking</span></div>
-          <div><span class="strip-number">03</span><span>Detail-oriented craft</span></div>
-        </div>
-      </section>
+        </section>
 
-      <section class="toolkit section-wrap" id="stack">
-        <div class="section-heading reveal">
-          <div><span class="section-index">03 / THE TOOLKIT</span><h2>Tools of the trade<span class="accent">.</span></h2></div>
-          <p>A growing set of tools for<br>building and figuring things out.</p>
-        </div>
-        <div class="toolkit-grid reveal">
-          <div class="tool-group"><span class="tool-label">LANGUAGES</span><div class="tool-list"><span>Python</span><span>JavaScript</span><span>C / C++</span><span>SQL</span><span>HTML & CSS</span></div></div>
-          <div class="tool-group"><span class="tool-label">DEVELOPMENT</span><div class="tool-list"><span>Git & GitHub</span><span>Godot Engine</span><span>VS Code</span><span>Visual Studio</span><span>PowerShell</span></div></div>
-          <div class="tool-group"><span class="tool-label">DATA & SYSTEMS</span><div class="tool-list"><span>MySQL / SQLite</span><span>Pandas & NumPy</span><span>Windows / macOS</span><span>Virtualization</span><span>Microsoft 365</span></div></div>
-          <div class="tool-group"><span class="tool-label">HOW I WORK</span><div class="tool-list"><span>Problem solving</span><span>Debugging</span><span>Technical support</span><span>Communication</span><span>Continuous learning</span></div></div>
-        </div>
-      </section>
+        <section class="intro-strip">
+            <div class="container intro-strip-inner">
+                <span>CURIOUS BY NATURE.</span>
+                <span>BUILT THROUGH EXPERIENCE.</span>
+                <span>ALWAYS LEARNING.</span>
+            </div>
+        </section>
 
-      <section class="contact section-wrap" id="contact">
-        <div class="contact-top reveal"><span class="section-index">04 / WHAT’S NEXT?</span><span class="contact-coord">GOOD THINGS START WITH A CONVERSATION.</span></div>
-        <h2 class="contact-title reveal">Have something<br>in <em>mind?</em></h2>
-        <div class="contact-bottom reveal">
-          <p>I’m always happy to connect, talk through an idea, or hear about an opportunity where I can contribute and keep growing.</p>
-          <!-- Replace the email address below with your preferred public contact email. -->
-          <a class="contact-button" href="mailto:hello@example.com">LET’S TALK <span>↗</span></a>
-        </div>
-      </section>
+        <section class="section container" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">01 / ABOUT ME</span>
+                <h2>A little about<br>how I work<span>.</span></h2>
+            </div>
+
+            <div class="about-content">
+                <p>
+                    I enjoy understanding how things work, figuring out
+                    how to make them better, and turning ideas into
+                    something tangible.
+                </p>
+                <p>
+                    My background combines computer science, hands-on
+                    technical problem-solving, and years of customer-facing
+                    experience. I value curiosity, clear communication,
+                    and the willingness to keep learning.
+                </p>
+                <a href="resume.html" class="text-link">
+                    More about my experience <span>↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section toolkit-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">02 / TOOLKIT</span>
+                    <h2>Tools of<br>the trade<span>.</span></h2>
+                </div>
+
+                <div class="toolkit-grid">
+                    <div class="toolkit-group">
+                        <h3>LANGUAGES</h3>
+                        <p>Python · C · C++ · JavaScript · HTML · CSS · SQL</p>
+                    </div>
+
+                    <div class="toolkit-group">
+                        <h3>DEVELOPMENT</h3>
+                        <p>Git · GitHub · VS Code · Visual Studio · Godot</p>
+                    </div>
+
+                    <div class="toolkit-group">
+                        <h3>DATA & DATABASES</h3>
+                        <p>MySQL · SQLite · Pandas · NumPy · Excel</p>
+                    </div>
+
+                    <div class="toolkit-group">
+                        <h3>TECHNICAL</h3>
+                        <p>macOS · Windows · Linux fundamentals · Troubleshooting</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="contact">
+            <div class="contact-panel">
+                <span class="eyebrow">03 / GET IN TOUCH</span>
+                <h2>Have something<br>in mind<span>?</span></h2>
+                <p>
+                    I'm always interested in connecting, learning about
+                    opportunities, and discussing interesting projects.
+                </p>
+                <a href="mailto:YOUR_EMAIL_HERE" class="button button-primary">
+                    Get In Touch <span>↗</span>
+                </a>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="footer section-wrap">
-      <a class="wordmark footer-mark" href="#top">t<span>.</span></a>
-      <span>DESIGNED & BUILT WITH INTENTION.</span>
-      <div class="footer-links">
-        <!-- Replace these URLs with your profiles. -->
-        <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GITHUB ↗</a>
-        <a href="https://www.linkedin.com/in/YOUR-PROFILE/" target="_blank" rel="noopener">LINKEDIN ↗</a>
-      </div>
-      <span class="copyright">© <span id="year">2026</span> TRISTIN</span>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="logo">TRISTIN<span>.</span></a>
+            <p>Designed & built by Tristin · 2026</p>
+            <a href="#top">Back to top ↑</a>
+        </div>
     </footer>
-  </div>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <button class="back-top" aria-label="Back to top">↑</button>
+
 </body>
 </html>
