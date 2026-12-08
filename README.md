@@ -5,6 +5,7 @@ A responsive, minimal personal portfolio built with plain HTML, CSS, and JavaScr
 ## Now that Github Pages are in order
 
 Use the link below to get to the main page: 
+
 https://houstontristin-oss.github.io/ProfessionalWebsite/index.html
 
 
