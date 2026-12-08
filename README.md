@@ -47,3 +47,12 @@ Update the About copy and skill list so they reflect your current experience acc
 - Large editorial typography inspired by the reference image.
 - Responsive layout and reduced-motion support.
 - No dependencies; all interactions are lightweight browser-native JavaScript.
+
+
+## New pages
+- `project-dracclivity.html` — dedicated project case-study scaffold with gameplay media slots and code walkthrough tabs.
+- `resume.html` — dedicated PDF resume page. Add the PDF at `assets/Tristin-Resume.pdf` or update the path to match your filename.
+- `project.js` — code walkthrough tab and copy interaction. Replace the placeholder code with excerpts from the actual Godot scripts before publishing.
+
+## Dracclivity media
+Add exported captures to `assets/dracclivity/` and replace the media placeholders in `project-dracclivity.html` with `<img>` elements pointing to those files. Suggested filenames: `gameplay.gif`, `movement.gif`, and `climbing.gif`.
