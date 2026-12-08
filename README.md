@@ -4,7 +4,7 @@ A responsive, minimal personal portfolio built with plain HTML, CSS, and JavaScr
 
 ## Now that Github Pages are in order
 
-Use the link below to get to the main page: 
+Use the link below to get to the main page (CTRL/CMD + click for new tab): 
 
 <a href="https://houstontristin-oss.github.io/ProfessionalWebsite/" target="_blank" rel="noopener noreferrer">View My Portfolio</a>
 
