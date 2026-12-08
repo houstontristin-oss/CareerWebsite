@@ -970,3 +970,119 @@ img {
     }
 }
 
+
+/* =========================================
+   PROJECT IMAGE GALLERIES
+========================================= */
+
+.game-gallery {
+    max-width: 1100px;
+    width: min(90%, 1100px);
+    margin: 0 auto;
+    padding-block: 75px;
+}
+
+.gallery-heading {
+    margin-bottom: 35px;
+}
+
+.gallery-heading h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.065em;
+    line-height: 1.05;
+    margin-block: 20px;
+}
+
+.gallery-heading h2 span {
+    color: var(--color-orange);
+}
+
+.gallery-heading p {
+    color: var(--color-grey);
+    max-width: 550px;
+    line-height: 1.8;
+}
+
+.character-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.character-card {
+    background: var(--color-black);
+    color: var(--color-white);
+    overflow: hidden;
+}
+
+.character-image {
+    background: #1c1c1c;
+    aspect-ratio: 5 / 4;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+}
+
+.character-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.character-caption {
+    padding: 20px;
+}
+
+.character-caption span {
+    color: var(--color-orange);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.character-caption h3 {
+    margin-top: 7px;
+    font-size: 1.2rem;
+}
+
+.catan-feature-art {
+    padding: 0;
+    overflow: hidden;
+    background: var(--color-black);
+}
+
+.catan-cover {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.catan-board-image {
+    background: var(--color-black);
+    padding: 15px;
+}
+
+.catan-board-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.image-caption {
+    color: var(--color-grey);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .character-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .game-gallery {
+        padding-block: 50px;
+    }
+}
+
