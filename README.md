@@ -16,6 +16,8 @@ A responsive, minimal personal portfolio built with plain HTML, CSS, and JavaScr
 
 No npm install, build step, or framework required.
 
+Note: Press Control + C within the terminal window to terminate the website process.
+
 ## Personalize before publishing
 
 Search `index.html` for `TODO` and replace:
