@@ -1164,3 +1164,26 @@ img {
 .contact-socials a:hover {
     color: var(--color-orange);
 }
+
+
+/* PROJECT REPOSITORY LINKS */
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.project-actions .text-link {
+    margin-top: 0;
+}
+
+.project-repo-action {
+    margin-top: 28px;
+}
+
+@media (max-width: 600px) {
+    .project-actions {
+        gap: 14px;
+    }
+}
