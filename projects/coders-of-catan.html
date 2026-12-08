@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coders of Catan — a collaborative Python board game project.">
+    <title>Coders of Catan | Tristin</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar container">
+        <a href="../index.html" class="logo">TRISTIN<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../projects.html" class="active">Projects</a></li>
+            <li><a href="../resume.html">Resume</a></li>
+            <li><a href="../index.html#contact" class="nav-contact">Let's Talk ↗</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="detail-hero container">
+        <a href="../projects.html" class="back-link">← Back to Projects</a>
+
+        <span class="eyebrow">02 / TEAM PROJECT / SOFTWARE DEVELOPMENT</span>
+
+        <h1>Coders of<br>Catan<span>.</span></h1>
+
+        <p class="detail-lead">
+            A Python implementation of the classic Settlers of Catan
+            board game, developed collaboratively by a team of four
+            using the Arcade library.
+        </p>
+
+        <div class="detail-tags">
+            <span>Python</span>
+            <span>Arcade Library</span>
+            <span>Frontend Development</span>
+            <span>Team Collaboration</span>
+        </div>
+
+        <div class="catan-feature-art">
+            <span>PYTHON / ARCADE</span>
+            <h2>CODERS<br>OF CATAN<span>.</span></h2>
+            <p>TEAM DEVELOPMENT · 2026</p>
+        </div>
+    </section>
+
+    <section class="detail-content container">
+
+        <div class="detail-section">
+            <span class="eyebrow">01 / OVERVIEW</span>
+            <h2>A familiar game,<br>built from scratch<span>.</span></h2>
+
+            <p>
+                Coders of Catan is a team-developed Python version
+                of Settlers of Catan, built using the Arcade
+                graphics library.
+            </p>
+
+            <p>
+                The project recreates the visual experience of
+                navigating a hexagonal game board, with custom
+                graphical elements for settlements, cities, roads,
+                resource tiles, and ports.
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <span class="eyebrow">02 / MY CONTRIBUTIONS</span>
+            <h2>Bringing the board<br>to life<span>.</span></h2>
+
+            <p>
+                Working within a team of four, my primary
+                responsibility was frontend development, focusing
+                on the game's graphical presentation and visual
+                systems. I also provided support with backend
+                functionality when needed.
+            </p>
+
+            <div class="contribution-list">
+                <article>
+                    <span class="contribution-number">01</span>
+                    <div>
+                        <h3>Visual Rendering</h3>
+                        <p>
+                            Developed drawing helpers for settlements,
+                            cities, roads, and number tokens, including
+                            probability pip indicators.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span class="contribution-number">02</span>
+                    <div>
+                        <h3>Board Geometry</h3>
+                        <p>
+                            Implemented coordinate calculations for
+                            cubic hex coordinates, node positioning,
+                            hexagon corners, and coastal edge normals.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span class="contribution-number">03</span>
+                    <div>
+                        <h3>Environmental Details</h3>
+                        <p>
+                            Worked on animated ocean backgrounds,
+                            shoreline foam, wooden port docks,
+                            port labels, and textured hex tiles.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span class="contribution-number">04</span>
+                    <div>
+                        <h3>Backend Support</h3>
+                        <p>
+                            Assisted teammates with supporting
+                            backend functions when additional
+                            development help was needed.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <span class="eyebrow">03 / TECHNICAL IMPLEMENTATION</span>
+            <h2>Separating logic<br>from presentation<span>.</span></h2>
+
+            <p>
+                A key part of my work involved keeping drawing
+                functionality independent of game state.
+                This allowed visual helpers to focus on rendering
+                without needing to manage the underlying game logic.
+            </p>
+
+            <div class="detail-tech-grid">
+                <div>
+                    <h3>BOARD_UTILS.PY</h3>
+                    <p>Coordinate transformations and hex geometry.</p>
+                </div>
+                <div>
+                    <h3>DRAWING.PY</h3>
+                    <p>Visual elements, animations, and rendering helpers.</p>
+                </div>
+                <div>
+                    <h3>PYTHON</h3>
+                    <p>Primary programming language.</p>
+                </div>
+                <div>
+                    <h3>ARCADE</h3>
+                    <p>Graphics and game presentation library.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <span class="eyebrow">04 / WHAT I'VE LEARNED</span>
+            <h2>Building as<br>a team<span>.</span></h2>
+
+            <p>
+                This project gave me practical experience working
+                within a shared codebase, dividing responsibilities,
+                and supporting other developers when needed.
+            </p>
+
+            <p>
+                It strengthened my understanding of coordinate
+                geometry, graphical rendering, modular programming,
+                and the importance of separating presentation
+                from application logic.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="next-project">
+        <div class="container">
+            <span class="eyebrow">KEEP EXPLORING</span>
+            <h2>Back to the collection<span>.</span></h2>
+            <a href="../projects.html" class="button button-primary">
+                All Projects ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <a href="../index.html" class="logo">TRISTIN<span>.</span></a>
+        <p>Designed & built by Tristin · 2026</p>
+        <a href="../projects.html">All Projects ↑</a>
+    </div>
+</footer>
+
+</body>
+</html>

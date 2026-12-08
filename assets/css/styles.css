@@ -667,3 +667,306 @@ img {
     }
 }
 
+
+/* =========================================
+   INDIVIDUAL PROJECT PAGES
+========================================= */
+
+.detail-hero {
+    padding-top: 45px;
+    padding-bottom: 75px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 65px;
+    color: var(--color-grey);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--color-orange);
+}
+
+.detail-hero h1 {
+    font-size: clamp(3.8rem, 9vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.08em;
+    margin-block: 25px;
+}
+
+.detail-hero h1 > span {
+    color: var(--color-orange);
+}
+
+.detail-lead {
+    max-width: 700px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-grey);
+}
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-block: 30px 45px;
+}
+
+.detail-tags span {
+    padding: 9px 14px;
+    background: var(--color-light-grey);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 3px;
+}
+
+.detail-cover {
+    width: 100%;
+    max-height: 620px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--color-black);
+    padding: 30px;
+}
+
+.detail-content {
+    padding-bottom: 100px;
+    max-width: 900px;
+}
+
+.detail-section {
+    padding-block: 75px;
+    border-top: 1px solid var(--color-light-grey);
+}
+
+.detail-section h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+    margin-block: 25px 30px;
+}
+
+.detail-section h2 > span {
+    color: var(--color-orange);
+}
+
+.detail-section > p {
+    max-width: 750px;
+    font-size: 1.05rem;
+    color: var(--color-grey);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.detail-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 40px;
+    border-top: 1px solid var(--color-light-grey);
+}
+
+.detail-tech-grid > div {
+    padding: 25px 20px 25px 0;
+    border-bottom: 1px solid var(--color-light-grey);
+}
+
+.detail-tech-grid h3 {
+    color: var(--color-orange);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+}
+
+.detail-tech-grid p {
+    color: var(--color-grey);
+    line-height: 1.7;
+}
+
+/* CATAN PROJECT VISUAL */
+
+.catan-feature-art {
+    min-height: 390px;
+    padding: 45px;
+    background:
+        radial-gradient(circle at 50% 45%, #424242, #111111 75%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--color-white);
+    gap: 22px;
+}
+
+.catan-feature-art h2 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+}
+
+.catan-feature-art h2 span {
+    color: var(--color-orange);
+}
+
+.catan-feature-art > span,
+.catan-feature-art p {
+    color: #bbbbbb;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+/* CONTRIBUTIONS */
+
+.contribution-list {
+    margin-top: 45px;
+    border-top: 1px solid var(--color-light-grey);
+}
+
+.contribution-list article {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 20px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--color-light-grey);
+}
+
+.contribution-number {
+    font-size: 0.9rem;
+    color: var(--color-orange);
+    font-weight: 800;
+}
+
+.contribution-list h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.contribution-list p {
+    max-width: 650px;
+    color: var(--color-grey);
+    line-height: 1.8;
+}
+
+/* NEXT PROJECT */
+
+.next-project {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding-block: 85px;
+}
+
+.next-project h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.06em;
+    margin-block: 20px 30px;
+}
+
+.next-project h2 > span {
+    color: var(--color-orange);
+}
+
+/* =========================================
+   RESUME PAGE
+========================================= */
+
+.resume-heading .button {
+    margin-top: 30px;
+}
+
+.resume-viewer-section {
+    padding-bottom: 110px;
+}
+
+.resume-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px;
+    background: var(--color-light-grey);
+    margin-bottom: 15px;
+}
+
+.resume-toolbar h2 {
+    font-size: 1.1rem;
+    margin-top: 8px;
+}
+
+.resume-toolbar .text-link {
+    margin: 0;
+}
+
+.resume-frame {
+    background: #dedede;
+    border: 1px solid #dddddd;
+    min-height: 900px;
+}
+
+.resume-frame iframe {
+    display: block;
+    width: 100%;
+    min-height: 900px;
+    border: none;
+    background: white;
+}
+
+.resume-note {
+    margin-top: 15px;
+    color: var(--color-grey);
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   RESPONSIVE PROJECT & RESUME PAGES
+========================================= */
+
+@media (max-width: 600px) {
+    .detail-hero {
+        padding-top: 30px;
+    }
+
+    .back-link {
+        margin-bottom: 45px;
+    }
+
+    .detail-hero h1 {
+        font-size: 3.7rem;
+    }
+
+    .detail-cover {
+        padding: 15px;
+    }
+
+    .detail-section {
+        padding-block: 55px;
+    }
+
+    .detail-tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catan-feature-art {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .contribution-list article {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+    }
+
+    .resume-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .resume-frame,
+    .resume-frame iframe {
+        min-height: 650px;
+    }
+}
+
