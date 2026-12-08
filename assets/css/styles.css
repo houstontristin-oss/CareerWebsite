@@ -1146,3 +1146,21 @@ img {
         gap: 16px;
     }
 }
+
+.contact-socials {
+    display: flex;
+    gap: 24px;
+    margin-top: 22px;
+}
+
+.contact-socials a {
+    color: var(--color-grey);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-socials a:hover {
+    color: var(--color-orange);
+}
