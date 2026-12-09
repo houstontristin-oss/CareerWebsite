@@ -1,6 +1,6 @@
 # Tristin — Personal Portfolio
 
-A responsive, minimal personal portfolio built with plain HTML, CSS, and JavaScript.
+A responsive, minimalistic personal career portfolio built with plain HTML, CSS, and JavaScript.
 
 ## Now that Github Pages are in order
 
