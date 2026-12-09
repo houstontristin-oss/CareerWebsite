@@ -6,7 +6,7 @@ A responsive, minimalistic personal career portfolio built with plain HTML, CSS,
 
 Use the link below to get to the main page (CTRL/CMD + click for new tab): 
 
-<a href="https://houstontristin-oss.github.io/ProfessionalWebsite/" target="_blank" rel="noopener noreferrer">View My Portfolio</a>
+<a href="https://houstontristin-oss.github.io/CareerWebsite/" target="_blank" rel="noopener noreferrer">View My Portfolio</a>
 
 
 ## Run it locally on macOS
