@@ -106,3 +106,83 @@ if (contactForm) {
         }
     });
 }
+
+
+/* HERO PROJECT CAROUSEL */
+
+const carousel = document.querySelector("#hero-carousel");
+
+if (carousel) {
+    const slides = carousel.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".carousel-dot");
+
+    let currentSlide = 0;
+    let autoplayInterval;
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function showSlide(index) {
+        currentSlide = index;
+
+        slides.forEach((slide, i) => {
+            const isActive = i === index;
+
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
+
+            if (isActive) {
+                slide.removeAttribute("tabindex");
+            } else {
+                slide.setAttribute("tabindex", "-1");
+            }
+        });
+
+        dots.forEach((dot, i) => {
+            const isActive = i === index;
+
+            dot.classList.toggle("is-active", isActive);
+            dot.setAttribute("aria-pressed", String(isActive));
+        });
+    }
+
+    function nextSlide() {
+        const nextIndex = (currentSlide + 1) % slides.length;
+        showSlide(nextIndex);
+    }
+
+    function startAutoplay() {
+        clearInterval(autoplayInterval);
+
+        if (!prefersReducedMotion && slides.length > 1) {
+            autoplayInterval = setInterval(nextSlide, 5000);
+        }
+    }
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            showSlide(index);
+            startAutoplay();
+        });
+    });
+
+    carousel.addEventListener("mouseenter", () => {
+        clearInterval(autoplayInterval);
+    });
+
+    carousel.addEventListener("mouseleave", startAutoplay);
+
+    carousel.addEventListener("focusin", () => {
+        clearInterval(autoplayInterval);
+    });
+
+    carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget)) {
+            startAutoplay();
+        }
+    });
+
+    showSlide(0);
+    startAutoplay();
+}

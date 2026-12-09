@@ -143,14 +143,49 @@ img {
     display: none;
 }
 
+
+/* BUTTONS */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: 0.2s ease;
+}
+
+.button-primary {
+    background: var(--color-orange);
+    color: var(--color-white);
+}
+
+.button-primary:hover {
+    background: #d96114;
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    border-color: var(--color-light-grey);
+}
+
+.button-secondary:hover {
+    border-color: var(--color-black);
+}
+
+
 /* HERO */
 
 .hero {
     min-height: 690px;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1fr 1.05fr;
     align-items: center;
-    gap: 70px;
+    gap: 55px;
     padding-block: 90px;
 }
 
@@ -186,52 +221,49 @@ img {
     margin-top: 35px;
 }
 
-/* BUTTONS */
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 15px 22px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    transition: 0.2s ease;
-}
-
-.button-primary {
-    background: var(--color-orange);
-    color: var(--color-white);
-}
-
-.button-primary:hover {
-    background: #d96114;
-    transform: translateY(-2px);
-}
-
-.button-secondary {
-    border-color: var(--color-light-grey);
-}
-
-.button-secondary:hover {
-    border-color: var(--color-black);
-}
-
 /* HERO VISUAL */
 
 .hero-visual {
     position: relative;
-    max-width: 430px;
+    max-width: 560px;
     width: 100%;
     margin-inline: auto;
+}
+
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    display: grid;
+}
+
+.hero-slide {
+    grid-area: 1 / 1;
+    display: block;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
 }
 
 .visual-frame {
     background: var(--color-black);
     color: var(--color-white);
-    padding: 22px;
+    padding: 25px;
+    transition: transform 0.3s ease;
+}
+
+.hero-slide:hover .visual-frame {
+    transform: translateY(-4px);
 }
 
 .visual-top,
@@ -239,6 +271,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
 }
 
 .visual-top {
@@ -249,14 +282,15 @@ img {
 }
 
 .hero-art {
+    display: block;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1.15;
     object-fit: cover;
     margin-block: 22px;
 }
 
 .visual-bottom h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
     letter-spacing: -0.04em;
 }
 
@@ -270,6 +304,36 @@ img {
 .visual-arrow {
     font-size: 1.8rem;
     color: var(--color-orange);
+    flex-shrink: 0;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    margin-top: 22px;
+}
+
+.carousel-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #bdbdbd;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.carousel-dot.is-active {
+    background: var(--color-orange);
+    transform: scale(1.3);
+}
+
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 4px;
 }
 
 .hero-decoration {
@@ -281,6 +345,42 @@ img {
     font-weight: 700;
     letter-spacing: 0.1em;
 }
+
+/* HERO RESPONSIVE */
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 65px;
+    }
+
+    .hero-visual {
+        max-width: 520px;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.2rem, 10vw, 5rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding-block: 65px;
+    }
+
+    .hero h1 {
+        font-size: 3.1rem;
+    }
+
+    .visual-frame {
+        padding: 18px;
+    }
+
+    .hero-decoration {
+        right: 0;
+    }
+}
+
 
 /* INTRO STRIP */
 
