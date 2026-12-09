@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Database systems projects by Tristin Houston, featuring relational database design, SQLite, Python, and data analysis.">
+
+    <title>Database Systems | Tristin</title>
+
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="../assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar container">
+
+        <a href="../index.html" class="logo">T.W.H<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../projects.html" class="active">Projects</a></li>
+            <li><a href="../resume.html">Resume</a></li>
+            <li><a href="../index.html#contact" class="nav-contact">Let's Talk ↗</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<main>
+
+    <section class="detail-hero container">
+
+        <a href="../projects.html" class="back-link">← Back to Projects</a>
+
+        <span class="eyebrow">03 / DATABASE SYSTEMS / COURSEWORK</span>
+
+        <h1>Database Systems<span>.</span></h1>
+
+        <p class="detail-lead">
+            Designing relational databases, working with real data,
+            and building applications that make information useful.
+            A collection of database projects developed through
+            hands-on coursework and experimentation.
+        </p>
+
+        <div class="detail-tags">
+            <span>SQL</span>
+            <span>SQLite</span>
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Data Analysis</span>
+        </div>
+
+        <div class="project-repo-action">
+            <a href="https://github.com/houstontristin-oss/Database_systems-Data_structures"
+               class="button button-primary"
+               target="_blank" rel="noopener noreferrer">
+                View Source Code on GitHub <span>↗</span>
+            </a>
+        </div>
+
+        <div class="database-feature-image">
+            <img
+                src="../assets/images/databases/gym-er-diagram.png"
+                alt="Entity relationship diagram for the Gym Database project"
+            >
+            <span class="database-image-caption">GYM DATABASE / RELATIONAL SCHEMA</span>
+        </div>
+
+    </section>
+
+
+    <section class="detail-content container">
+
+        <div class="detail-section">
+
+            <span class="eyebrow">01 / FEATURED PROJECT</span>
+
+            <h2>Designing a gym<br>database<span>.</span></h2>
+
+            <p>
+                For my database systems final project, I designed and
+                implemented a relational database for a gym. The goal
+                was to represent the relationships between members,
+                staff, classes, payments, and attendance in a structure
+                that could support everyday operations.
+            </p>
+
+            <p>
+                I started by planning the database structure and creating
+                an entity relationship diagram. From there, I translated
+                the design into a SQLite database, defining tables,
+                primary keys, foreign keys, and constraints to maintain
+                consistency between related records.
+            </p>
+
+            <p>
+                The final design contains seven related tables:
+                Member, NonMember, Staff, Class, ClassSession,
+                Attendance, and Payment.
+            </p>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <span class="eyebrow">02 / DATABASE IMPLEMENTATION</span>
+
+            <h2>Connecting the<br>pieces<span>.</span></h2>
+
+            <p>
+                I used Python to populate the database with sample
+                information and Flask to build a web interface for
+                interacting with it. The application included nine
+                HTML pages designed to make the different parts of
+                the database accessible through a straightforward
+                interface.
+            </p>
+
+            <p>
+                Working through the project helped me understand how
+                database decisions affect an application as a whole.
+                Table relationships, foreign keys, constraints, and
+                queries all play a role in keeping information
+                organized and usable.
+            </p>
+
+            <p>
+                I also added indexes to frequently queried columns,
+                including attendance session IDs and member email
+                addresses, to improve lookup performance.
+            </p>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <span class="eyebrow">03 / DATA ANALYSIS</span>
+
+            <h2>Making data<br>meaningful<span>.</span></h2>
+
+            <p>
+                I wrote a Python analytics script using Matplotlib
+                to explore the information stored in the database.
+                It generates visualizations of class popularity
+                and attendance trends over time, along with
+                additional attendance statistics.
+            </p>
+
+            <div class="database-visual">
+                <img
+                    src="../assets/images/databases/popular-classes.png"
+                    alt="Bar chart comparing attendance across gym classes"
+                >
+                <div class="database-visual-caption">
+                    <span>01 / CLASS POPULARITY</span>
+                    <p>
+                        Comparing attendance across different class types
+                        to identify which classes attracted the most visits.
+                    </p>
+                </div>
+            </div>
+
+            <div class="database-visual">
+                <img
+                    src="../assets/images/databases/attendance-trend.png"
+                    alt="Line chart showing gym attendance over time"
+                >
+                <div class="database-visual-caption">
+                    <span>02 / ATTENDANCE TRENDS</span>
+                    <p>
+                        Visualizing attendance over time to make patterns
+                        in the sample data easier to understand.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <span class="eyebrow">04 / ADDITIONAL COURSEWORK</span>
+
+            <h2>Exploring other<br>data structures<span>.</span></h2>
+
+            <p>
+                Beyond the final project, I worked with several smaller
+                database assignments that helped reinforce relational
+                design, SQL queries, and working with structured data.
+            </p>
+
+            <div class="database-coursework">
+
+                <article class="database-course-card">
+                    <span>01 / RELATIONAL DATABASE DESIGN</span>
+                    <h3>Pokémon Database</h3>
+                    <p>
+                        Designed a relational database with connected
+                        tables for Pokémon and their moves, including
+                        a junction table to represent many-to-many
+                        relationships.
+                    </p>
+                </article>
+
+                <article class="database-course-card">
+                    <span>02 / SQL & DATA ANALYSIS</span>
+                    <h3>SQLite and Pandas</h3>
+                    <p>
+                        Practiced querying and analyzing structured
+                        data using SQLite and Pandas, including
+                        filtering, sorting, grouping, and indexing.
+                    </p>
+                </article>
+
+            </div>
+
+            <a
+                href="https://github.com/houstontristin-oss/Database_systems-Data_structures"
+                class="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore the coursework repository <span>↗</span>
+            </a>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <span class="eyebrow">05 / WHAT I'VE LEARNED</span>
+
+            <h2>From structure<br>to solution<span>.</span></h2>
+
+            <p>
+                These projects strengthened my understanding of how
+                information can be organized, connected, queried,
+                and presented. I gained practical experience translating
+                a real-world scenario into a relational schema and
+                carrying that design through to a working application.
+            </p>
+
+            <p>
+                More importantly, I learned to think about the decisions
+                behind a database: how tables relate, how constraints
+                protect data, how queries retrieve useful information,
+                and how an application can make that information
+                accessible.
+            </p>
+
+        </div>
+
+
+        <div class="detail-section">
+
+            <span class="eyebrow">06 / TECHNICAL TOOLKIT</span>
+
+            <h2>Technologies used<span>.</span></h2>
+
+            <div class="detail-tech-grid">
+
+                <div>
+                    <h3>DATABASE</h3>
+                    <p>SQL · SQLite · Relational Design</p>
+                </div>
+
+                <div>
+                    <h3>LANGUAGES</h3>
+                    <p>Python · SQL</p>
+                </div>
+
+                <div>
+                    <h3>APPLICATION</h3>
+                    <p>Flask · HTML · CSS</p>
+                </div>
+
+                <div>
+                    <h3>DATA ANALYSIS</h3>
+                    <p>Pandas · Matplotlib</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="next-project">
+        <div class="container">
+
+            <span class="eyebrow">KEEP EXPLORING</span>
+
+            <h2>More projects<span>.</span></h2>
+
+            <a href="coders-of-catan.html" class="button button-primary">
+                Coders of Catan ↗
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <div class="container footer-inner">
+
+        <a href="../index.html" class="logo">T.W.H<span>.</span></a>
+
+        <p>Designed & built by Tristin · 2026</p>
+
+        <div class="footer-socials">
+            <a href="https://github.com/houstontristin-oss"
+               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+            <a href="https://www.linkedin.com/in/tristinhoustonsoftware/"
+               target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+            <a href="mailto:houstontristin@gmail.com">Email ↗</a>
+        </div>
+
+        <a href="../projects.html">All Projects ↑</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
