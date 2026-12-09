@@ -25,14 +25,7 @@ No npm install, build step, or framework required.
 
 Update the About copy and skill list so they reflect your current experience accurately. The current project cards are a starting point, not claims of finished public releases.
 
-## Deploy with GitHub Pages
+## Deployed with GitHub Pages :)
 
-1. Create a GitHub repository (for example, `tristin-portfolio`).
-2. Add the contents of this folder and push to the default branch.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select your default branch and `/ (root)`, then save.
-5. GitHub will provide your public site URL after deployment.
-
-## Structure
 
 
