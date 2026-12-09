@@ -23,14 +23,6 @@ Use the link below to get to the main page (CTRL/CMD + click for new tab):
 
 No npm install, build step, or framework required.
 
-## Personalize before publishing
-
-Search `index.html` for `TODO` and replace:
-- `hello@example.com` with your public contact email.
-- `YOUR-USERNAME` and `YOUR-PROFILE` with your GitHub and LinkedIn profile URLs.
-- `assets/Tristin-Resume.pdf` by adding your current resume PDF to the `assets` folder.
-- Project descriptions and cards as you publish more work.
-
 Update the About copy and skill list so they reflect your current experience accurately. The current project cards are a starting point, not claims of finished public releases.
 
 ## Deploy with GitHub Pages
