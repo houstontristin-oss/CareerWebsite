@@ -1,7 +1,13 @@
 
 const express = require("express");
+const { rateLimit } = require("express-rate-limit");
 
 const app = express();
+
+// Reverse proxy configuration
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS || 0);
+
+app.set("trust proxy", trustProxyHops);
 
 // Environment configuration
 const PORT = process.env.PORT || 3000;
@@ -44,6 +50,20 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
+// Contact API rate limiter
+const contactLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    statusCode: 429,
+    message: {
+        status: "error",
+        message: "Too many requests. Please try again in 15 minutes."
+    }
+});
+
+
 // Health check
 app.get("/api/health", (req, res) => {
     res.json({
@@ -54,7 +74,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // Contact form API
-app.post("/api/contact", async (req, res) => {
+app.post("/api/contact", contactLimiter, async (req, res) => {
     const { name, email, subject, message, _gotcha } = req.body || {};
 
     // Honeypot spam protection

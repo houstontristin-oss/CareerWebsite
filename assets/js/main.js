@@ -103,11 +103,19 @@ if (contactForm) {
                 }
             );
 
+            if (response.status === 429) {
+                contactStatus.textContent =
+                    "Too many submissions. Please try again later.";
+
+                contactStatus.classList.add("error");
+                return;
+            }
+
             if (!response.ok) {
                 throw new Error("Message could not be sent.");
             }
 
-            const data = await response.json();
+const data = await response.json();
 
             contactStatus.textContent =
                 data.message || "Your message has been sent!";
