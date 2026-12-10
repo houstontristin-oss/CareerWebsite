@@ -63,6 +63,12 @@ const contactLimiter = rateLimit({
     }
 });
 
+// Temporary reverse proxy diagnostic
+app.get("/api/ip-check", (req, res) => {
+    res.json({
+        ip: req.ip
+    });
+});
 
 // Health check
 app.get("/api/health", (req, res) => {
