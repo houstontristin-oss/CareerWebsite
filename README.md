@@ -1,4 +1,4 @@
-# Tristin — Personal Portfolio
+# My Personal ProfessionalPortfolio
 
 A responsive, minimalistic personal career portfolio built with plain HTML, CSS, and JavaScript.
 
