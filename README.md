@@ -37,6 +37,15 @@ No npm install, build step, or framework required.
 
 Update the About copy and skill list so they reflect your current experience accurately. The current project cards are a starting point, not claims of finished public releases.
 
+
+Static frontend	Complete
+Express REST API	Complete
+GitHub Pages deployment	Complete
+Render deployment	Complete
+CORS configuration	Complete
+Repository cleanup	Complete
+Environment variables	Complete
+
 ## Deployed with GitHub Pages :)
 
 
