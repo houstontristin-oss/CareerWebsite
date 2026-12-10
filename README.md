@@ -9,6 +9,10 @@ Use the link below to get to the main page (CTRL/CMD + click for new tab):
 <a href="https://houstontristin-oss.github.io/CareerWebsite/" target="_blank" rel="noopener noreferrer">View My Portfolio</a>
 
 
+git pull --rebase origin master
+git push origin master
+git status
+
 ## Run it through Node.js
 1. Unzip the project
 2. Open terminal and input:
