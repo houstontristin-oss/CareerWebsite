@@ -2,15 +2,23 @@
 const express = require("express");
 
 const app = express();
+
+// Environment configuration
 const PORT = process.env.PORT || 3000;
+const FORMSPREE_URL = process.env.FORMSPREE_URL;
 
+const allowedOrigins = (
+    process.env.ALLOWED_ORIGINS ||
+    "http://localhost:8000,http://127.0.0.1:8000"
+)
+    .split(",")
+    .map(origin => origin.trim())
+    .filter(Boolean);
 
-// CORS configuration
-const allowedOrigins = [
-    "https://houstontristin-oss.github.io",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000"
-];
+// Validate required configuration
+if (!FORMSPREE_URL) {
+    throw new Error("Missing FORMSPREE_URL environment variable.");
+}
 
 app.use((req, res, next) => {
     const origin = req.headers.origin;
@@ -111,7 +119,7 @@ app.post("/api/contact", async (req, res) => {
     // Forward validated submission to Formspree
     try {
         const formspreeResponse = await fetch(
-            "https://formspree.io/f/mnpvjzlq",
+            FORMSPREE_URL,
             {
                 method: "POST",
                 headers: {
