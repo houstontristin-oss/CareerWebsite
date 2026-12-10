@@ -4,18 +4,35 @@ const express = require("express");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Development CORS configuration
+
+// CORS configuration
+const allowedOrigins = [
+    "https://houstontristin-oss.github.io",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000"
+];
+
 app.use((req, res, next) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    const origin = req.headers.origin;
+
+    if (origin && allowedOrigins.includes(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Vary", "Origin");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    }
 
     if (req.method === "OPTIONS") {
+        if (origin && !allowedOrigins.includes(origin)) {
+            return res.sendStatus(403);
+        }
+
         return res.sendStatus(204);
     }
 
     next();
 });
+
 
 app.use(express.json());
 
