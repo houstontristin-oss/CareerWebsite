@@ -60,7 +60,8 @@ if (contactMessage && messageCount) {
     });
 }
 
-// Submit the form through Formspree
+
+// Submit the form through our Express backend
 if (contactForm) {
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -76,26 +77,41 @@ if (contactForm) {
         contactSubmit.textContent = "Sending...";
 
         try {
-            const response = await fetch(contactForm.action, {
-                method: "POST",
-                body: new FormData(contactForm),
-                headers: {
-                    Accept: "application/json"
+            const formData = new FormData(contactForm);
+
+            const response = await fetch(
+                "http://localhost:3000/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: formData.get("name"),
+                        email: formData.get("email"),
+                        subject: formData.get("subject"),
+                        message: formData.get("message"),
+                        _gotcha: formData.get("_gotcha")
+                    })
                 }
-            });
+            );
 
             if (!response.ok) {
                 throw new Error("Message could not be sent.");
             }
 
+            const data = await response.json();
+
             contactStatus.textContent =
-                "Thanks for reaching out! Your message has been sent.";
+                data.message || "Your message has been sent!";
             contactStatus.classList.add("success");
 
             contactForm.reset();
             messageCount.textContent = "0";
 
         } catch (error) {
+            console.error("Contact form error:", error);
+
             contactStatus.textContent =
                 "Something went wrong. Please try again or email me directly.";
             contactStatus.classList.add("error");
@@ -106,6 +122,7 @@ if (contactForm) {
         }
     });
 }
+
 
 
 /* HERO PROJECT CAROUSEL */
@@ -186,3 +203,24 @@ if (carousel) {
     showSlide(0);
     startAutoplay();
 }
+
+/* BACKEND CONNECTION — DEVELOPMENT TEST */
+
+async function checkBackend() {
+    try {
+        const response = await fetch("http://localhost:3000/api/health");
+
+        if (!response.ok) {
+            throw new Error("Backend returned an error.");
+        }
+
+        const data = await response.json();
+
+        console.log("Backend connection successful:", data);
+
+    } catch (error) {
+        console.error("Could not connect to backend:", error);
+    }
+}
+
+checkBackend();
