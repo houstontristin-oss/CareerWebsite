@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Database Query Tool</title>
+  <desc id="desc">Conceptual diagram of an expression being parsed into structured conditions and evaluated against Firestore.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+    <radialGradient id="glow"><stop stop-color="#293334"/><stop offset="1" stop-color="#111"/></radialGradient>
+  </defs>
+  <rect width="1200" height="1000" fill="url(#glow)"/><rect width="1200" height="1000" fill="url(#grid)"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="100" y="203" font-size="30" letter-spacing="7" fill="#b4b4b4">PYTHON / PYParsing / FIRESTORE</text>
+    <text x="100" y="295" font-size="85" font-weight="700" fill="#fff">DATABASE QUERY<tspan fill="#f47721">.</tspan></text>
+    <text x="103" y="357" font-size="43" font-weight="600" letter-spacing="3" fill="#f47721">CUSTOM SQL-LIKE LANGUAGE</text>
+    <rect x="100" y="431" width="1000" height="187" rx="10" fill="#141414" stroke="#777" stroke-width="3"/>
+    <g fill="#f47721"><circle cx="135" cy="465" r="6"/><circle cx="158" cy="465" r="6" opacity=".65"/><circle cx="181" cy="465" r="6" opacity=".35"/></g>
+    <g font-family="monospace" font-size="34">
+      <text x="142" y="529" fill="#f47721">&gt;&gt;</text><text x="220" y="529" fill="#eee">probability &gt; 0.5</text>
+      <text x="220" y="578" fill="#eee"><tspan fill="#f47721">and</tspan> volume &gt; 1000</text>
+    </g>
+    <g fill="#1c1c1c" stroke="#666" stroke-width="3"><rect x="100" y="710" width="286" height="136" rx="8"/><rect x="457" y="710" width="286" height="136" rx="8"/><rect x="814" y="710" width="286" height="136" rx="8"/></g>
+    <g fill="#fff" font-size="31" font-weight="bold"><text x="130" y="773">PARSE</text><text x="487" y="773">FILTER</text><text x="844" y="773">RETRIEVE</text></g>
+    <g fill="#aaa" font-size="24"><text x="130" y="812">Expression</text><text x="487" y="812">Conditions</text><text x="844" y="812">Market records</text></g>
+    <g stroke="#f47721" fill="none" stroke-width="5"><path d="M397 778h48m-13-13 13 13-13 13M754 778h48m-13-13 13 13-13 13"/></g>
+  </g>
+</svg>
