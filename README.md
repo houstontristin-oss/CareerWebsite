@@ -9,6 +9,14 @@ Use the link below to get to the main page (CTRL/CMD + click for new tab):
 <a href="https://houstontristin-oss.github.io/CareerWebsite/" target="_blank" rel="noopener noreferrer">View My Portfolio</a>
 
 
+## Run it through Node.js
+1. Unzip the project
+2. Open terminal and input:
+      cd ~/Downloads/tristin-portfolio
+      python3 -m http.server 8000
+3. Go to http://localhost:8000
+
+
 ## Run it locally on macOS
 
 1. Unzip the project.
