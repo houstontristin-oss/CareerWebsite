@@ -170,3 +170,22 @@ test("sixth contact request is rate limited", async t => {
     const health = await api.request("/api/health");
     assert.equal(health.status, 200);
 });
+
+// Request tracing
+test("each response contains a unique request ID", async t => {
+    const api = await startTestApp(t);
+
+    const first = await api.request("/api/health");
+    const second = await api.request("/api/health");
+
+    const firstId = first.headers.get("x-request-id");
+    const secondId = second.headers.get("x-request-id");
+
+    assert.match(firstId, /^[0-9a-f-]{36}$/i);
+    assert.match(secondId, /^[0-9a-f-]{36}$/i);
+
+    assert.notEqual(firstId, secondId);
+
+    await first.json();
+    await second.json();
+});

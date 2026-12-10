@@ -1,5 +1,23 @@
 const express = require("express");
 const { rateLimit } = require("express-rate-limit");
+const { randomUUID } = require("node:crypto");
+
+function log(level, event, details = {}) {
+    const entry = JSON.stringify({
+        timestamp: new Date().toISOString(),
+        level,
+        event,
+        ...details
+    });
+
+    if (level === "error") {
+        console.error(entry);
+    } else if (level === "warn") {
+        console.warn(entry);
+    } else {
+        console.log(entry);
+    }
+}
 
 function createApp({
     formspreeUrl = process.env.FORMSPREE_URL,
@@ -15,7 +33,40 @@ function createApp({
     }
 
     const app = express();
-    app.set("trust proxy", trustProxyHops);
+app.set("trust proxy", trustProxyHops);
+
+// Request tracing and structured HTTP logs
+app.use((req, res, next) => {
+    const startedAt = performance.now();
+
+    req.requestId = randomUUID();
+
+    res.setHeader("X-Request-Id", req.requestId);
+
+    const path = ["/api/health", "/api/contact"].includes(req.path)
+        ? req.path
+        : "(other)";
+
+    res.once("finish", () => {
+        const status = res.statusCode;
+
+        const level = status >= 500 ? "error"
+            : status >= 400 ? "warn"
+            : "info";
+
+        log(level, "http_request", {
+            requestId: req.requestId,
+            method: req.method,
+            path,
+            status,
+            durationMs: Math.round(
+                performance.now() - startedAt
+            )
+        });
+    });
+
+    next();
+});
 
 app.use((req, res, next) => {
     const origin = req.headers.origin;
@@ -147,9 +198,10 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
         );
 
         if (!formspreeResponse.ok) {
-            const errorDetails = await formspreeResponse.text();
-
-            console.error("Formspree error:", errorDetails);
+            log("error", "formspree_rejected", {
+                requestId: req.requestId,
+                upstreamStatus: formspreeResponse.status
+            });
 
             return res.status(502).json({
                 status: "error",
@@ -164,7 +216,9 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Contact submission error:", error);
+    log("error", "contact_delivery_failed", {
+        requestId: req.requestId
+    });
 
         res.status(500).json({
             status: "error",
