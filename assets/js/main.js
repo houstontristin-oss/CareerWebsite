@@ -1,6 +1,13 @@
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
+const isLocal =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
+const API_BASE_URL = isLocal
+    ? "http://localhost:3000"
+    : "https://careerwebsite-ym7a.onrender.com";
 
 if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
@@ -80,7 +87,7 @@ if (contactForm) {
             const formData = new FormData(contactForm);
 
             const response = await fetch(
-                "http://localhost:3000/api/contact",
+                `${API_BASE_URL}/api/contact`,
                 {
                     method: "POST",
                     headers: {
@@ -204,11 +211,12 @@ if (carousel) {
     startAutoplay();
 }
 
-/* BACKEND CONNECTION — DEVELOPMENT TEST */
+
+/* BACKEND CONNECTION — HEALTH CHECK */
 
 async function checkBackend() {
     try {
-        const response = await fetch("http://localhost:3000/api/health");
+        const response = await fetch(`${API_BASE_URL}/api/health`);
 
         if (!response.ok) {
             throw new Error("Backend returned an error.");
