@@ -63,10 +63,14 @@ const contactLimiter = rateLimit({
     }
 });
 
-// Temporary reverse proxy diagnostic
+/// Temporary reverse proxy diagnostic
 app.get("/api/ip-check", (req, res) => {
     res.json({
-        ip: req.ip
+        trustProxyHops: trustProxyHops,
+        ip: req.ip,
+        ips: req.ips,
+        socketAddress: req.socket.remoteAddress,
+        forwardedFor: req.get("X-Forwarded-For")
     });
 });
 
