@@ -8,7 +8,7 @@
 
 ## Overview
 
-CareerWebsite showcases my education, technical skills, professional experience, and software development projects. It also serves as a practical study in building, integrating, testing, deploying, and maintaining a web application.
+My Career Website showcases my education, technical skills, professional experience, and software development projects. It also serves as a practical study in building, integrating, testing, deploying, and maintaining a web application.
 
 Originally a static HTML, CSS, and JavaScript portfolio, the project evolved into a full-stack application with a dedicated Express API. The frontend is hosted on GitHub Pages, the backend on Render, and contact submissions are delivered through Formspree.
 
