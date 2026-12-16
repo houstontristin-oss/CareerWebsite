@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tristin Houston — Software Developer</title>
-<meta name="description" content="Software projects by Tristin Houston in Vermont, from backend services to pixel art games.">
+<title>Tristin W. Houston</title>
+    <link rel="icon" href="assets/images/crescent.svg" type="image/svg+xml">
+<meta name="description" content="Software projects by Tristin W. Houston in Vermont, from backend services to pixel art games.">
 <link rel="stylesheet" href="assets/css/night.css">
 <script defer src="assets/js/main.js"></script>
 <script defer src="assets/js/night.js"></script>
@@ -16,20 +17,17 @@
   <canvas aria-hidden="true"></canvas>
   <canvas id="flight" aria-hidden="true"></canvas>
 </header>
-<div class="flight-controls">
-  <button id="motion" hidden>Pause flight</button>
-</div>
+<nav class="home-nav" aria-label="Main">
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé</a>
+  <a href="#contact">Contact</a>
+</nav>
 <div class="spread">
 <aside>
-  <h1>Tristin Houston</h1>
+  <h1><img class="name-moon" src="assets/images/crescent.svg" alt="" width="32" height="32">Tristin W. Houston</h1>
   <div class="role">Software Developer</div>
   <div class="place">Burlington, Vermont</div>
-  <nav aria-label="Sections">
-    <a href="#about" aria-current="location">About</a>
-    <a href="#projects">Selected work</a>
-    <a href="#resume">Résumé</a>
-    <a href="#contact">Contact</a>
-  </nav>
   <div class="links"><a href="https://github.com/houstontristin-oss">GitHub ↗</a>
   <a href="https://www.linkedin.com/in/tristinhoustonsoftware/">LinkedIn ↗</a>
   <a href="mailto:houstontristin@gmail.com">Email ↗</a></div>
@@ -63,12 +61,40 @@
     <p>A pixel art platformer about a dragon’s climb. I’m working on how movement, physics and animation come together to make a jump feel right.</p>
     <small>Godot · GDScript · Pixel art</small>
   </a>
-  <a href="projects.html">All projects →</a>
+  <details class="more-work">
+    <summary><span class="show-label">Show all ↓</span><span class="hide-label">Show less ↑</span></summary>
+    <a class="project" href="projects/career-website.html">
+      <h3>Full-Stack Portfolio</h3>
+      <p>I built the site you’re on and a separate API that validates contact messages and tracks delivery errors.</p>
+      <small>JavaScript · Node.js · Express</small>
+    </a>
+    <a class="project" href="projects/database-query-tool.html">
+      <h3>Database Query Tool</h3>
+      <p>My team built a way to search prediction markets using SQL-like expressions. I worked on retrieving records and filtering empty values.</p>
+      <small>Python · PyParsing · Firestore</small>
+    </a>
+    <a class="project" href="projects/databases.html">
+      <h3>Gym Management Database</h3>
+      <p>I designed a seven-table database and built a web app to explore class attendance and see which sessions filled up.</p>
+      <small>SQLite · Flask · Matplotlib</small>
+    </a>
+    <a class="project" href="projects/catamount-cpu.html">
+      <h3>Catamount CPU</h3>
+      <p>Three classmates and I simulated a 16-bit processor, from reading an instruction to writing the result back to memory.</p>
+      <small>Python · Assembly · Computer architecture</small>
+    </a>
+    <a class="project" href="projects/coders-of-catan.html">
+      <h3>Coders of Catan</h3>
+      <p>I worked on the hex board, animated dice and turn displays while my teammates built the game logic.</p>
+      <small>Python · Arcade · Team development</small>
+    </a>
+    <a href="projects.html">Browse the project gallery →</a>
+  </details>
 </section>
 <section id="resume">
   <h2>Résumé</h2>
   <p>My background in software development, team projects and member services.</p>
-  <div class="links"><a href="resume.html">View résumé →</a><a href="assets/Tristin-Resume.pdf" download>Download PDF ↓</a></div>
+  <div class="links"><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">View résumé →</a><a href="assets/Tristin-Resume.pdf" download="Tristin-Houston-Resume.pdf">Download PDF ↓</a></div>
 </section>
 <section id="contact">
   <h2>Contact</h2>
@@ -141,7 +167,7 @@
 <footer class="signature">
   <div class="signature-row">
     <a class="monogram" href="index.html">T.W.H<span>.</span></a>
-    <small>Designed &amp; built by Tristin Houston · 2026</small>
+    <small>Designed &amp; built by Tristin W. Houston · 2026</small>
     <div class="networks">
       <a href="mailto:houstontristin@gmail.com" aria-label="Email Tristin" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5L12 13L22 5V20M2 5H5L12 10.5L19 5H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
       <a href="https://github.com/houstontristin-oss" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1A11 11 0 0 0 8.5 22.4V20c-3 .7-3.5-1.3-3.5-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3 .9.1-.7.4-1.2.8-1.5-2.5-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1a11 11 0 0 1 6.8 0c2.1-1.3 3-1 3-1 .6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.5 5.1-5 5.4.5.4.8 1.1.8 2.2v3.2A11 11 0 0 0 12 1Z"/></svg></a>

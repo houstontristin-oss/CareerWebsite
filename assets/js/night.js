@@ -1,27 +1,11 @@
 (() => {
-  const links = [...document.querySelectorAll('nav a')];
-  function markSection() {
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const endLink = location.hash === "#resume" ? links.at(-2) : links.at(-1);
-    const current = links.filter(link =>
-      document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .32
-    ).pop() || links[0];
-    for (const link of links) {
-      if (link === (atEnd ? endLink : current)) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  addEventListener('scroll', markSection, {passive:true});
-  addEventListener('hashchange', markSection);
-
   const sky = document.querySelector('header canvas');
   const flight = document.querySelector('#flight');
-  const button = document.querySelector('#motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const bg = sky.getContext('2d');
   const ctx = flight.getContext('2d');
   let w, h, x, y, target, frame, last, time = 0;
-  let paused = reduced.matches, visible = true;
+  let visible = true;
 
   // Seeded scenery stays still between wing beats.
   function landscape() {
@@ -34,6 +18,16 @@
     y = h * .4;
     resetSpine();
     target = null;
+    const mirror = document.querySelector('#mirror');
+    mirror.width = w;
+    mirror.height = h;
+    drawScenery(bg, true);
+    drawScenery(mirror.getContext('2d'), false);
+    paint();
+  }
+
+  // Reuse the same seed for both ridgelines. Only the header gets moonlight.
+  function drawScenery(bg, moonlit) {
     let seed = 49;
     const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     const dusk = bg.createLinearGradient(0,0,0,h);
@@ -51,16 +45,18 @@
         bg.fillRect(sx,sy-2,1,5);
       }
     }
-    const mx = Math.round(w*.78), my = Math.round(h*.33);
-    const halo = bg.createRadialGradient(mx,my,4,mx,my,47);
-    halo.addColorStop(0,'#ffddaa44');
-    halo.addColorStop(1,'#ffddaa00');
-    bg.fillStyle = halo;
-    bg.fillRect(mx-48,my-48,96,96);
-    bg.fillStyle = '#ffe6bc';
-    for(let j=-10;j<=10;j++) {
-      const radius = Math.round(Math.sqrt(104-j*j));
-      bg.fillRect(mx-radius,my+j,radius*2+1,1);
+    if (moonlit) {
+      const mx = Math.round(w*.78), my = Math.round(h*.33);
+      const halo = bg.createRadialGradient(mx,my,4,mx,my,47);
+      halo.addColorStop(0,'#ffddaa44');
+      halo.addColorStop(1,'#ffddaa00');
+      bg.fillStyle = halo;
+      bg.fillRect(mx-48,my-48,96,96);
+      bg.fillStyle = '#ffe6bc';
+      for(let j=-10;j<=10;j++) {
+        const radius = Math.round(Math.sqrt(104-j*j));
+        bg.fillRect(mx-radius,my+j,radius*2+1,1);
+      }
     }
     ['#414657','#333847','#272b36','#191a1d'].forEach((color,k) => {
       bg.fillStyle = color;
@@ -79,12 +75,6 @@
       }
     });
     bg.fillRect(0,h-2,w,2);
-    const mirror = document.querySelector('#mirror');
-    mirror.width = w;
-    mirror.height = h;
-    mirror.getContext('2d').drawImage(sky,0,0);
-    paint();
-    markSection();
   }
 
   const head = [
@@ -280,9 +270,7 @@
   }
   function playback() {
     cancelAnimationFrame(frame);
-    button.hidden = false;
-    button.textContent = paused ? 'Play flight' : 'Pause flight';
-    if (!paused && visible && !document.hidden) {
+    if (!reduced.matches && visible && !document.hidden) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -305,8 +293,7 @@
   flight.addEventListener('pointerleave', () => target=null);
   document.documentElement.addEventListener('pointerleave',clearLight);
   addEventListener('blur',clearLight);
-  button.onclick = () => { paused = !paused; playback(); };
-  reduced.onchange = () => { paused = reduced.matches; clearLight(); playback(); };
+  reduced.onchange = () => { clearLight(); playback(); };
   document.addEventListener('visibilitychange',playback);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
