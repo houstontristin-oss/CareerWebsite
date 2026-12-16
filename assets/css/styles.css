@@ -6,22 +6,22 @@
 
 :root {
     color-scheme: dark;
-    --color-bg: #191b1c;
-    --color-panel: #111212;
-    --color-surface: #242627;
-    --color-border: #3e4042;
+    --color-bg: #191a1d;
+    --color-panel: #121316;
+    --color-surface: #222429;
+    --color-border: #373941;
     --color-control-border: #747678;
-    --color-text: #eae9e6;
-    --color-muted: #b5b1aa;
-    --color-accent: #f29450;
-    --color-action: #a75424;
-    --color-action-hover: #98491d;
-    --color-action-text: #ffffff;
+    --color-text: #f4f1eb;
+    --color-muted: #c9cad0;
+    --color-accent: #eac892;
+    --color-action: #eac892;
+    --color-action-hover: #ffe6bc;
+    --color-action-text: #191a1d;
 
-    --font-main: -apple-system, BlinkMacSystemFont,
-                 "Segoe UI", sans-serif;
+    --font-main: Arial, "Liberation Sans", sans-serif;
+    --font-display: Georgia, "Times New Roman", "Liberation Serif", serif;
 
-    --container-width: 1200px;
+    --container-width: 1100px;
 }
 
 /* RESET */
@@ -135,14 +135,15 @@ img {
 }
 
 .nav-contact {
-    background: var(--color-panel);
-    color: var(--color-text) !important;
+    background: transparent;
+    color: var(--color-accent);
     padding: 12px 20px;
     border-radius: 4px;
 }
 
-.nav-contact:hover {
-    background: var(--color-action);
+.nav-links .nav-contact:hover {
+    color: var(--color-text);
+    text-decoration: underline;
 }
 
 .menu-toggle {
@@ -1518,3 +1519,43 @@ img {
     letter-spacing: 0.08em;
 }
 
+
+/* Shared interior pages */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
+.logo, main h1, main h2, main h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+.logo { font-size: 1.75rem; letter-spacing: -.035em; }
+.nav-links a, .back-link { font-weight: 400; }
+.nav-links a.active { text-decoration: underline; text-underline-offset: 7px; }
+.eyebrow {
+    font: 500 .8rem/1.8 monospace;
+    letter-spacing: .14em;
+    color: var(--color-accent);
+}
+.page-hero, .detail-hero { padding-top: clamp(40px, 7vw, 86px); }
+.back-link { display: block; width: fit-content; margin-bottom: 32px; }
+.page-hero h1, .detail-hero h1 {
+    font-size: clamp(2rem, 6vw, 4.6rem);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+main h2 {
+    font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+}
+.project-info h2, .resume-toolbar h2 { font-size: 1.9rem; }
+.page-hero p, .detail-section > p, .detail-lead {
+    max-width: 65ch;
+    line-height: 1.65;
+    font-size: 1.0625rem;
+}
+.page-hero p + p { margin-top: 18px; }
+.detail-tags span, .project-tags span { font-weight: 400; color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}
