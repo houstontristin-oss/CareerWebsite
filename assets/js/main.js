@@ -46,7 +46,7 @@ if (contactToggle && contactContainer) {
         contactContainer.hidden = isExpanded;
 
         contactToggle.innerHTML = isExpanded
-            ? 'Get In Touch <span>↗</span>'
+            ? 'Get In Touch <span>→</span>'
             : 'Close Form <span>×</span>';
 
         if (!isExpanded) {
@@ -133,7 +133,7 @@ const data = await response.json();
 
         } finally {
             contactSubmit.disabled = false;
-            contactSubmit.innerHTML = 'Send Message <span>↗</span>';
+            contactSubmit.innerHTML = 'Send Message <span>→</span>';
         }
     });
 }

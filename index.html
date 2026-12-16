@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/css/night.css">
 <script defer src="assets/js/main.js"></script>
 <script defer src="assets/js/night.js"></script>
+<link rel="stylesheet" href="assets/css/finish.css">
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -16,7 +17,6 @@
   <canvas id="flight" aria-hidden="true"></canvas>
 </header>
 <div class="flight-controls">
-  <span class="hint">Move your cursor across the sky to guide the dragon.</span>
   <button id="motion" hidden>Pause flight</button>
 </div>
 <div class="spread">
@@ -72,12 +72,12 @@
 </section>
 <section id="contact">
   <h2>Contact</h2>
-  <p>I’m looking for my first full-time software role. If you’re hiring or want to talk through a project, I’d love to hear from you.</p>
+  <p>Have a problem you’d like a hand with? I’d love to hear what you’re building.</p>
   <button type="button" class="button button-primary"
                 id="contact-form-toggle"
                 aria-expanded="false"
                 aria-controls="contact-form-container">
-            Get In Touch <span>↗</span>
+            Get In Touch <span>→</span>
         </button>
 
         <div id="contact-form-container" hidden>
@@ -126,7 +126,7 @@
 
                 <button type="submit" class="button button-primary"
                         id="contact-submit">
-                    Send Message <span>↗</span>
+                    Send Message <span>→</span>
                 </button>
 
                 <p id="contact-status" class="contact-status"
@@ -134,8 +134,21 @@
             </form>
   </div>
 </section>
-<footer><a href="#top">Back to the top ↑</a></footer>
+
 </main>
 </div>
+<div class="reflection" aria-hidden="true"><canvas id="mirror"></canvas></div>
+<footer class="signature">
+  <div class="signature-row">
+    <a class="monogram" href="index.html">T.W.H<span>.</span></a>
+    <small>Designed &amp; built by Tristin Houston · 2026</small>
+    <div class="networks">
+      <a href="mailto:houstontristin@gmail.com" aria-label="Email Tristin" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5L12 13L22 5V20M2 5H5L12 10.5L19 5H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+      <a href="https://github.com/houstontristin-oss" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1A11 11 0 0 0 8.5 22.4V20c-3 .7-3.5-1.3-3.5-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3 .9.1-.7.4-1.2.8-1.5-2.5-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1a11 11 0 0 1 6.8 0c2.1-1.3 3-1 3-1 .6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.5 5.1-5 5.4.5.4.8 1.1.8 2.2v3.2A11 11 0 0 0 12 1Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.3"/><path d="M2.5 9h4v13h-4zM9 9h4v1.8c1-1.5 2.5-2.2 4.4-2.2 3.5 0 4.6 2.3 4.6 6V22h-4v-7c0-2-.6-2.8-2.2-2.8S13 13.3 13 15v7H9Z"/></svg></a>
+    </div>
+    <a href="#top">Back to the top ↑</a>
+  </div>
+</footer>
 </body>
 </html>

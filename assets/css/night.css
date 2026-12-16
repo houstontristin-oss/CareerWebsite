@@ -40,10 +40,10 @@ h2::after {content:"";height:1px;flex:1;background:#ffffff21}
 p {margin:0 0 18px}
 .project {display:block;margin-bottom:26px;padding:0 0 23px;border-bottom:1px solid #ffffff16;color:inherit}
 h3 {font-size:30px;letter-spacing:-.025em}
-h3::after {content:"↗";float:right;color:var(--muted);font:20px Arial;transition:transform .2s}
+h3::after {content:"→";float:right;color:var(--muted);font:20px Arial;transition:transform .2s}
 .project:hover {text-decoration:none;color:inherit}
 .project:is(:hover,:focus-visible) h3 {color:var(--gold)}
-.project:hover h3::after {transform:translate(3px,-3px)}
+.project:hover h3::after {transform:translateX(4px)}
 .project p {margin:10px 0 6px}
 input,textarea {width:100%;padding:12px;font:inherit;background:#121316;color:white;border:1px solid #676970;border-radius:4px}
 label {display:block;margin-top:15px}
@@ -61,4 +61,3 @@ footer {padding:0 0 15vh}
   * {transition:none!important}
   body::after {display:none}
 }
-@media (max-width:540px), (hover:none), (prefers-reduced-motion:reduce) { .hint {display:none} }

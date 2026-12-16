@@ -1,0 +1,109 @@
+/* Shared details for the homepage and interior pages */
+:root { --amber: #eac892; --dim: #aaaeb7; --hairline: #ffffff21; }
+a, button {
+    transition: transform .18s ease, color .18s ease, text-decoration-color .18s ease;
+    -webkit-tap-highlight-color: #eac89226;
+}
+:is(.links,.networks,.bio-links,.signature-row) a,
+#about > a, #projects > a:last-child, .nav-links a, .logo { display:inline-block }
+body :is(.button,.text-link,.nav-contact,button[id="motion"]),
+body :is(.button,.text-link,.nav-contact,button[id="motion"]):hover {
+    background: transparent;
+    color: var(--amber);
+    font: 500 1rem/1.5 Arial,sans-serif;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #eac89288;
+    text-underline-offset: 6px;
+}
+body #motion, body #motion:hover { font: 13px monospace; color: var(--dim) }
+.nav-links .nav-contact { font-size: .88rem }
+.form-field :is(input,textarea) { border:0; border-bottom:1px solid #737680; background:transparent; border-radius:0; padding-inline:0 }
+#contact-submit {margin-top:16px}
+.resume-toolbar, .resume-frame { background:transparent; border:0; padding-inline:0 }
+.resume-toolbar {flex-wrap:wrap}
+.resume-toolbar h2 {font-size:1.4rem}
+body :is(.detail-tags,.project-tags) span { background:none; padding:0; border-radius:0; font:13px/1.6 monospace }
+:is(.detail-tags,.project-tags) span:not(:last-child)::after {content:" /";color:#858996}
+.project-image { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; background:none; aspect-ratio:auto; row-gap:12px }
+.project-image img {
+    grid-column:1/-1;grid-row:2;aspect-ratio:1.6; height:auto;
+    object-fit:cover; filter:saturate(.48) sepia(.16) brightness(.88);
+    transition:filter .35s, transform .35s;
+}
+.project-image:is(:hover,:focus-visible) img {filter:saturate(.85);transform:scale(1.025);transform-origin:top}
+.project-image:active img {transform:scale(.985)}
+.project-image :is(.project-number,.project-image-arrow) {
+    position:static; background:none; color:var(--amber); padding:0; width:auto; height:auto;
+    font:12px/1.5 monospace; letter-spacing:.06em;
+}
+.project-image .project-image-arrow {font-size:21px; padding-right:6px; transition:transform .2s}
+.project-image:is(:hover,:focus-visible) .project-image-arrow {transform:translateX(5px)}
+.project-info {padding-top:18px}
+body :is(.database-course-card,.character-card) {border:0; border-radius:0; background:transparent; box-shadow:none}
+@media (hover:hover) {
+    body :is(a:not(.project-image,.project,.local-map),button):hover {
+        transform:translateY(-2px); color:#fff; text-decoration-color:var(--amber);
+    }
+}
+body :is(a:not(.project-image),button):active, body :is(.button,.text-link,.nav-contact):active:hover {transform:translateY(1px) scale(.97);transition-duration:.075s}
+body button:disabled {opacity:.65; cursor:wait}
+.signature {
+    padding:0; background:#11141e; color:var(--dim);
+    font:14px/1.5 Arial,sans-serif; border-top:1px solid var(--hairline);
+}
+.signature-row {width:min(1100px,88%);margin:auto;display:flex;align-items:center;gap:16px 28px;justify-content:space-between;flex-wrap:wrap;padding:32px 0}
+.signature small {font:inherit}
+.signature a {color:inherit}
+.signature .monogram {font:26px Georgia,serif; letter-spacing:-.035em;color:#f4f1eb}
+.monogram span,.signature-row > a:last-child {color:var(--amber)}
+.networks {display:flex;align-items:center}
+.networks a {display:grid;place-items:center;width:44px;height:44px}
+.networks svg {width:21px;height:21px;fill:currentColor}
+.reflection {position:relative;height:clamp(145px,21vh,215px);overflow:hidden;pointer-events:none}
+.reflection + .signature {border:0}
+#mirror {inset:0;transform:scaleY(-1);mask-image:linear-gradient(to top,black 58%,transparent)}
+.reflection {background:#11141e}
+.portrait,.roots {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;padding:clamp(40px,6vw,80px) 0}
+.portrait h1,.roots h2 {font:400 clamp(2.8rem,5.6vw,5rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:16px 0 25px}
+.bio em {color:var(--amber);font-weight:400}
+.bio p {font-size:1.06rem;line-height:1.7;color:#c9cad0;margin:0 0 1em}
+.portrait img {
+    width:100%;height:auto;aspect-ratio: .9; object-fit:cover; object-position:50% 65%;
+    mask-image:linear-gradient(transparent,#000 10%,#000 85%,transparent);
+}
+.roots {grid-template-columns:.9fr 1.25fr;border-top:1px solid var(--hairline)}
+.roots h2 {font-size:clamp(2rem,3.4vw,3.2rem)}
+.bio-links {display:flex;flex-wrap:wrap;gap:12px 24px;color:var(--amber)}
+.local-map {display:block;color:var(--amber);font-size:.9rem}
+.local-map svg {display:block;width:100%;margin-bottom:15px;transition:transform .3s}
+.local-map:hover svg {transform:scale(1.025)}
+@media(max-width:780px){
+    .portrait,.roots {grid-template-columns:1fr;gap:24px}
+    .portrait figure,.local-map {width:min(100%,410px);margin:auto}
+    .roots .local-map {order:2}
+    .signature-row {display:grid;grid-template-columns:1fr auto;gap:8px}
+    .signature small {grid-row:2;grid-column:1/-1}
+    .signature-row > a:last-child {grid-column:1/-1;padding:10px 0}
+    .projects-section {grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+    body :is(a,button,img,svg,.project-image-arrow):is(:hover,:active,:focus-visible) {transform:none!important}
+    body .project-image:is(:hover,:focus-visible) .project-image-arrow {transform:none!important}
+    .project-image:is(:hover,:focus-visible) img,.local-map:hover svg,.project:hover h3::after {transform:none!important}
+}
+
+/* Keep the sky and its reflection aligned on narrow screens. */
+#flight {image-rendering:auto}
+#motion:active {transform:scale(.96)}
+.signature-row a:focus-visible {outline-offset:2px}
+.bio .local-map {min-width:0}
+@media (max-width:420px) {
+    .project-info h2 {font-size:1.7rem}
+    .signature-row {gap:6px}
+    .signature-row small {font-size:13px}
+    .portrait h1 {font-size:2.5rem}
+}

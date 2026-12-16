@@ -14,7 +14,7 @@
   addEventListener('scroll', markSection, {passive:true});
   addEventListener('hashchange', markSection);
 
-  const sky = document.querySelector('canvas');
+  const sky = document.querySelector('header canvas');
   const flight = document.querySelector('#flight');
   const button = document.querySelector('#motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,8 +25,11 @@
 
   // Seeded scenery stays still between wing beats.
   function landscape() {
-    w = sky.width = flight.width = Math.round(sky.clientWidth / 2);
-    h = sky.height = flight.height = Math.round(sky.clientHeight / 2);
+    w = sky.width = Math.round(sky.clientWidth / 2);
+    h = sky.height = Math.round(sky.clientHeight / 2);
+    flight.width = w*2;
+    flight.height = h*2;
+    ctx.setTransform(2,0,0,2,0,0);
     x = w * .37;
     y = h * .4;
     resetSpine();
@@ -76,6 +79,10 @@
       }
     });
     bg.fillRect(0,h-2,w,2);
+    const mirror = document.querySelector('#mirror');
+    mirror.width = w;
+    mirror.height = h;
+    mirror.getContext('2d').drawImage(sky,0,0);
     paint();
     markSection();
   }
@@ -90,23 +97,6 @@
     'ggbbbbgggggb',
     'gggbbb'
   ];
-  const wing = [
-    '               ss',
-    '            ssggb',
-    '         ssggbbb',
-    '       sggbbbbgb',
-    '     sggbbbg ggb',
-    '   sggbbggggggbb',
-    '  sgbbggggbbgbbb',
-    ' sgbgggbbbgggbbb',
-    ' gbgbbbgggggbbb',
-    ' bbbggggbbbbbgb',
-    ' bggbbbbgggggb',
-    ' bbbggggggggb',
-    ' bbggg   ggbb',
-    ' bg       gb',
-    ' b         b'
-  ].map(row => row.replace('g g','ggg'));
   const ink = {b:'#080910',g:'#505969',s:'#a4acb8',y:'#ffcf69'};
   function pixels(rows, ox, oy) {
     rows.forEach((row,j) => [...row].forEach((pixel,i) => {
@@ -117,7 +107,7 @@
   }
   // Each joint trails the previous one at a fixed distance. Limit curvature
   // so a quick reversal turns the neck instead of folding it in half.
-  const joints = Array.from({length: 25}, () => ({x:0, y:0}));
+  const joints = Array.from({length: 31}, () => ({x:0, y:0}));
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   let heading, speed, bank;
@@ -149,60 +139,132 @@
     for (let i=1;i<joints.length;i++) {
       const prev = joints[i-1], p = joints[i];
       const trailing = Math.atan2(prev.y-p.y,prev.x-p.x);
-      angle += clamp(wrap(trailing-angle),-.24,.24);
+      const bend = i<9 ? .135 : .21;
+      angle += clamp(wrap(trailing-angle),-bend,bend);
       p.x = prev.x-2*Math.cos(angle);
       p.y = prev.y-2*Math.sin(angle);
     }
   }
 
+  // Draw the body as a single tapered ribbon. Both edges share the
+  // same smoothed tangent, so the chest stays continuous in a turn.
   function paint() {
     ctx.clearRect(0,0,w,h);
-    // A traveling wave keeps the tip moving even when the cursor rests.
     const spine = joints.map((p,i) => {
-      const a = joints[Math.max(0,i-1)], b = joints[Math.min(i+1,joints.length-1)];
-      const angle = Math.atan2(a.y-b.y,a.x-b.x);
-      const wave = (.65+i*.17)*Math.sin(time*5-i*.36);
-      return {x:p.x-wave*Math.sin(angle), y:p.y+wave*Math.cos(angle), angle};
+      const a=joints[Math.max(0,i-2)], b=joints[Math.min(i+2,joints.length-1)];
+      const angle=Math.atan2(a.y-b.y,a.x-b.x);
+      const wave=(.6+i*.135)*Math.sin(time*4.2-i*.32);
+      const r=1.55+1.28*Math.exp(-(((i-7)/3.2)**2))+.72*Math.exp(-(((i-14)/2.7)**2));
+      return {x:p.x-wave*Math.sin(angle),y:p.y+wave*Math.cos(angle),
+              r:r*Math.min(1,(joints.length-i)/14)};
     });
-    const shoulder = spine[5];
-    const facing = Math.cos(shoulder.angle)<0 ? -1 : 1;
-    function flap(far) {
+    for (const [i,p] of spine.entries()) {
+      const a=spine[Math.max(0,i-2)], b=spine[Math.min(i+2,spine.length-1)];
+      p.angle=Math.atan2(a.y-b.y,a.x-b.x);
+      p.nx=-Math.sin(p.angle);
+      p.ny=Math.cos(p.angle);
+    }
+    // Keep the silhouette upright. Foreshorten the wings through vertical turns.
+    const lift = Math.tanh(3*Math.cos(spine[7].angle));
+    const side = lift<0 ? -1 : 1;
+    const point = (p,d) => [p.x+p.nx*d,p.y+p.ny*d];
+    function edge(sign,offset=1) {
+      const points=spine.map(p=>point(p,sign*p.r*offset));
+      if(sign<0) points.reverse();
+      ctx.lineTo(...points[0]);
+      for(let i=1;i<points.length-1;i++){
+        const [ax,ay]=points[i],[bx,by]=points[i+1];
+        ctx.quadraticCurveTo(ax,ay,(ax+bx)/2,(ay+by)/2);
+      }
+      ctx.lineTo(...points.at(-1));
+    }
+    function limb(i,far) {
+      const p=spine[i];
+      const swing=Math.sin(time*3+i+(far?Math.PI:0));
       ctx.save();
-      ctx.translate(Math.round(shoulder.x),Math.round(shoulder.y));
-      ctx.rotate(shoulder.angle);
-      ctx.scale(1,facing);
-      ctx.rotate(bank*.3);
-      ctx.globalAlpha = far ? .63 : 1;
-      ctx.scale(far ? -.68 : -1, .38+.7*Math.cos(time*6+(far ? .55 : 0)));
-      pixels(wing,far ? -7 : -1,-15);
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.angle);
+      ctx.scale(1,side);
+      ctx.translate(far?1.9:-1.2,0);
+      ctx.strokeStyle=far?'#202637':'#0c101a';
+      ctx.lineWidth=1.45;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(i<10 ? .8 : -1.6,3.3);
+      ctx.lineTo((far?-.9:-1.7)+swing*.55,5.1);
+      ctx.lineTo(-.7+swing*.55,6.4);
+      ctx.lineTo(.5+swing*.55,6.15);
+      ctx.stroke();
       ctx.restore();
     }
-    flap(true);
-    for (let i=spine.length-1;i>0;i--) {
-      const a = spine[i], b = spine[i-1];
-      const radius = i<6 ? 2+i*.3 : 3.8-(i-6)*.18;
-      // Stamp overlapping pixel discs along the segment, including the thin tip.
-      const steps = Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)) || 1;
-      for (let j=0;j<=steps;j++) {
-        const px = Math.round(a.x+(b.x-a.x)*j/steps);
-        const py = Math.round(a.y+(b.y-a.y)*j/steps);
-        const r = Math.round(radius);
-        ctx.fillStyle = ink.b;
-        ctx.fillRect(px-r,py-r,2*r+1,2*r+1);
-        ctx.fillStyle = ink.g;
-        ctx.fillRect(px,py+r,1,1);
-        if (j===0 && i%3===0 && i<21) {
-          ctx.fillRect(px,py-r-1,2,2);
-          ctx.fillStyle = ink.s;
-          ctx.fillRect(px,py-r-2,1,1);
-        }
+    function wing(far) {
+      const p=spine[far?6:7];
+      const beat=Math.sin(time*4.3+(far ? .24:0));
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.angle+bank*.13);
+      ctx.scale(far ? .84 : 1,lift*(far ? 1.1 : 1));
+      ctx.translate(far?2.6:0,-1.6);
+      const reach=far?13:16, height=12+beat*3.4;
+      ctx.beginPath();
+      ctx.moveTo(0,1);
+      ctx.quadraticCurveTo(1,-7,-3,-height*.76);
+      ctx.quadraticCurveTo(-8,-height-1,-reach,-height);
+      ctx.quadraticCurveTo(-reach+3,-height+3,-reach+1,-height*.46);
+      ctx.quadraticCurveTo(-10,-height*.65,-10,-3);
+      ctx.quadraticCurveTo(-6,-5,-5,-.6);
+      ctx.closePath();
+      ctx.fillStyle=far?'#32394a':'#111625';
+      ctx.fill();
+      ctx.strokeStyle=far?'#697384':'#99a6b7';
+      ctx.lineWidth=.65;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.quadraticCurveTo(1,-7,-3,-height*.76);
+      ctx.quadraticCurveTo(-8,-height-1,-reach,-height);
+      ctx.stroke();
+      ctx.strokeStyle='#535e74';
+      for(const [u,v] of [[-reach+1,-height*.46],[-10,-3],[-5,-.6]]){
+        ctx.beginPath();
+        ctx.moveTo(-3,-height*.76);
+        ctx.quadraticCurveTo(u*.88,-height*.74,u,v);
+        ctx.stroke();
       }
+      ctx.restore();
     }
-    flap(false);
+    ctx.lineJoin=ctx.lineCap='round';
+    wing(true);
+    limb(7,true);
+    limb(14,true);
+    for(let i=4;i<24;i+=2){
+      const p=spine[i];
+      ctx.beginPath();
+      ctx.moveTo(...point(spine[i-1],-side*p.r*.72));
+      ctx.lineTo(...point(spine[i+1],-side*(p.r+1.45)));
+      ctx.lineTo(...point(spine[i+1],-side*p.r*.64));
+      ctx.fillStyle='#8994a8';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(...point(spine[0],spine[0].r));
+    edge(1,1);
+    edge(-1,1);
+    ctx.closePath();
+    ctx.fillStyle='#090d17';
+    ctx.fill();
+    ctx.beginPath();
+    edge(side,.81);
+    ctx.strokeStyle='#68748a';
+    ctx.lineWidth=.58;
+    ctx.stroke();
+    limb(7,false);
+    limb(14,false);
+    wing(false);
+    const nose=spine[0];
     ctx.save();
-    ctx.translate(Math.round(spine[0].x),Math.round(spine[0].y));
-    ctx.rotate(heading);
-    ctx.scale(1,Math.cos(heading)<0 ? -1 : 1);
+    ctx.translate(nose.x,nose.y);
+    ctx.rotate(nose.angle);
+    ctx.scale(.77,Math.cos(nose.angle)<0?-.77:.77);
     pixels(head,-5,-5);
     ctx.restore();
   }
