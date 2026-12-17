@@ -4,15 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A responsive portfolio with a separately deployed Express backend, validated contact requests, automated integration tests, and request tracing.">
-    <title>Full-Stack Portfolio | Tristin</title>
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/projects/career-website.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Full-Stack Portfolio | Tristin W. Houston">
+    <meta property="og:description" content="A responsive portfolio with a separately deployed Express backend, validated contact requests, automated integration tests, and request tracing.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/projects/career-website.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Full-Stack Portfolio | Tristin W. Houston</title>
+    <link rel="icon" href="../assets/images/crescent.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script src="../assets/js/main.js" defer></script>
+<link rel="stylesheet" href="../assets/css/finish.css">
+<script defer src="../assets/js/showcase.js"></script>
 </head>
-<body>
+<body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
 <header class="site-header">
-    <nav class="navbar container">
-        <a href="../index.html" class="logo">T.W.H<span>.</span></a>
+    <nav aria-label="Main" class="navbar container">
+        <a href="../index.html" class="logo"><img width="26" height="26" src="../assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
         <button class="menu-toggle" aria-label="Toggle navigation"
                 aria-expanded="false" aria-controls="nav-links">
@@ -23,54 +38,58 @@
             <li><a href="../index.html">Home</a></li>
             <li><a href="../about.html">About</a></li>
             <li><a href="../projects.html" class="active">Projects</a></li>
-            <li><a href="../resume.html">Resume</a></li>
-            <li><a href="../index.html#contact" class="nav-contact">Let's Talk ↗</a></li>
+            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
+            <li><a href="../index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
     </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
-    <section class="detail-hero container">
+    <section class="detail-hero container featured">
         <a href="../projects.html" class="back-link">← Back to Projects</a>
         <span class="eyebrow">02 / FULL-STACK DEVELOPMENT</span>
         <h1>Full-Stack Portfolio<span>.</span></h1>
-        <p class="detail-lead">A responsive portfolio with a separately deployed Express backend, validated contact requests, automated integration tests, and request tracing.</p>
+        <p class="detail-lead">This site pairs a static frontend on GitHub Pages with an Express API on Render.</p>
+        <p class="my-role"><strong>My role</strong> I built the responsive pages, contact form and API, then added request tracing, rate limiting and integration tests.</p>
         <div class="detail-tags"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>REST API</span><span>GitHub Actions</span></div>
-        <div class="project-repo-action"><a href="https://github.com/houstontristin-oss/CareerWebsite" class="button button-primary" target="_blank" rel="noopener noreferrer">View Source Code on GitHub <span>↗</span></a></div>
-        <div class="catan-feature-art"><img src="../assets/images/career-website.svg" alt="Full-Stack Portfolio conceptual engineering workflow" class="catan-cover"></div>
-        <p class="image-caption">CONCEPTUAL PROJECT ILLUSTRATION</p>
-    </section>
+        <section class="bench" data-demo="portfolio" aria-labelledby="preview-name" hidden>
+          <span class="eyebrow">Live form code · simulated API response · no email sent</span>
+          <h2 id="preview-name">Trace a contact request</h2>
+          <div class="stage-line" id="stages"><span>Form</span><span>JSON</span><span>API</span><span>Delivery</span></div>
+<div class="bench-grid"><div><label for="scenario">Test case</label><select id="scenario"><option value="ok">Valid message</option><option value="invalid">Missing email</option><option value="limit">Too many requests</option></select>
+<p id="outcome"></p></div><div><code>POST /api/contact</code><pre id="payload"></pre></div></div>
+          <p class="readout" role="status"></p>
+        </section>
+        <p class="bench-note">The preview uses the same JavaScript that prepares the homepage request. A missing email stops the form before submission. A rate limit stops delivery at the server.</p>
 
-    <section class="detail-content container">
-<div class="detail-section"><span class="eyebrow">01 / OVERVIEW</span><h2>A portfolio with a real backend<span>.</span></h2><p>The static frontend is hosted on GitHub Pages and communicates with a Node.js and Express API hosted on Render.</p></div>
-<div class="detail-section"><span class="eyebrow">02 / API ENGINEERING</span><h2>Reliable contact delivery<span>.</span></h2><p>The API provides a health endpoint and validates contact submissions before forwarding them to Formspree. CORS restrictions, request size limits, rate limiting and request identifiers support reliability and troubleshooting.</p></div>
-<div class="detail-section"><span class="eyebrow">03 / QUALITY AND DEPLOYMENT</span><h2>Tested and deployed<span>.</span></h2><p>Node’s built-in test runner verifies HTTP responses, simulated email delivery, validation, CORS and error handling. GitHub Actions supports continuous integration. The frontend and backend can be developed separately.</p></div>
+        <details class="evidence"><summary>View the project diagram</summary><div class="catan-feature-art"><img decoding="async" width="1200" height="1000" loading="lazy" src="../assets/images/career-website.svg" alt="Full-Stack Portfolio conceptual engineering workflow" class="catan-cover"></div></details>
+        <a class="text-link" href="https://github.com/houstontristin-oss/CareerWebsite" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View source on GitHub <span class="forward" aria-hidden="true">→</span></a>
     </section>
 
     <section class="next-project">
         <div class="container">
             <span class="eyebrow">KEEP EXPLORING</span>
             <h2>Back to the collection<span>.</span></h2>
-            <a href="../projects.html" class="button button-primary">All Projects ↗</a>
+            <a href="../projects.html" class="button button-primary">All Projects <span class="forward" aria-hidden="true">→</span></a>
         </div>
     </section>
 
 </main>
 
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <a href="../index.html" class="logo">T.W.H<span>.</span></a>
-        <p>Designed & built by Tristin · 2026</p>
-<div class="footer-socials">
-    <a href="https://github.com/houstontristin-oss" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    <a href="mailto:houstontristin@gmail.com">Email ↗</a>
-</div>
-
-        <a href="../projects.html">All Projects ↑</a>
+<footer class="signature">
+  <div class="signature-row">
+    <a class="monogram" href="../index.html">T.W.H<span>.</span></a>
+    <small>Designed &amp; built by Tristin W. Houston · 2026</small>
+    <div class="networks">
+      <a href="mailto:houstontristin@gmail.com" aria-label="Email Tristin" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5L12 13L22 5V20M2 5H5L12 10.5L19 5H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+      <a href="https://github.com/houstontristin-oss" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1A11 11 0 0 0 8.5 22.4V20c-3 .7-3.5-1.3-3.5-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3 .9.1-.7.4-1.2.8-1.5-2.5-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1a11 11 0 0 1 6.8 0c2.1-1.3 3-1 3-1 .6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.5 5.1-5 5.4.5.4.8 1.1.8 2.2v3.2A11 11 0 0 0 12 1Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.3"/><path d="M2.5 9h4v13h-4zM9 9h4v1.8c1-1.5 2.5-2.2 4.4-2.2 3.5 0 4.6 2.3 4.6 6V22h-4v-7c0-2-.6-2.8-2.2-2.8S13 13.3 13 15v7H9Z"/></svg></a>
     </div>
+    <a href="#top">Back to the top ↑</a>
+  </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

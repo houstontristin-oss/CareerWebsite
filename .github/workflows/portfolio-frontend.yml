@@ -1,0 +1,54 @@
+name: Portfolio frontend
+on:
+  push:
+    branches: [feature/portfolio-redesign, master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check links, showcases, contact and flight
+        run: |
+          python tests/portfolio/links.py
+          node tests/portfolio/interactions.cjs
+          node tests/portfolio/flight.cjs
+      - name: Check runner Chrome
+        run: google-chrome --version
+      - name: Install Playwright
+        run: |
+          python -m pip install "playwright>=1.55,<2"
+      - name: Check phone, tablet and desktop layouts
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
+          curl -fsS --retry 6 --retry-connrefused http://127.0.0.1:8080/ > /dev/null
+          python tests/portfolio/browser.py
+      - name: Measure homepage and project pages
+        run: |
+          mkdir reports
+          for path in index.html projects.html projects/catamount-cpu.html; do
+            npx --yes lighthouse@12 "http://127.0.0.1:8080/$path" \
+              --quiet --chrome-flags="--headless" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=html --output-path="./reports/$(basename "$path")"
+          done
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: reports/*.html
+          if-no-files-found: warn

@@ -1,235 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Tristin's software development portfolio. Explore projects, technical skills, and professional experience.">
-
-    <title>Tristin | Software Developer</title>
-
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="assets/js/main.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Tristin W. Houston">
+    <meta property="og:description" content="Software projects by Tristin W. Houston in Vermont, from backend services to pixel art games.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Tristin W. Houston</title>
+    <link rel="icon" href="assets/images/crescent.svg" type="image/svg+xml">
+<meta name="description" content="Software projects by Tristin W. Houston in Vermont, from backend services to pixel art games.">
+<link rel="stylesheet" href="assets/css/night.css">
+<script defer src="assets/js/main.js"></script>
+<script defer src="assets/js/night.js"></script>
+<link rel="stylesheet" href="assets/css/finish.css">
 </head>
-
-<body>
-
-    <header class="site-header">
-        <nav class="navbar container">
-            <a href="index.html" class="logo">T.W.H<span>.</span></a>
-
-            <button class="menu-toggle" aria-label="Toggle navigation"
-                    aria-expanded="false" aria-controls="nav-links">
-                <span></span>
-                <span></span>
-            </button>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="#contact" class="nav-contact">Let's Talk <span>↗</span></a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-
-        <section class="hero container">
-
-            <div class="hero-content">
-                <span class="eyebrow">
-                    <span class="status-dot"></span>
-                    COMPUTER SCIENCE GRADUATE
-                </span>
-
-                <h1>
-                    Building things.<br>
-                    Solving problems.<br>
-                    <span>Moving forward.</span>
-                </h1>
-
-                <p class="hero-description">
-                    I'm Tristin, a software developer born and raised in VT with a background
-                    in computer science and a passion for building useful,
-                    creative, and thoughtfully designed technology.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="projects.html" class="button button-primary">
-                        Explore My Projects <span>↗</span>
-                    </a>
-
-                    <a href="resume.html" class="button button-secondary">
-                        View My Resume
-                    </a>
-                </div>
-            </div>
-
-
-<div class="hero-visual">
-
-    <div class="hero-carousel" id="hero-carousel">
-        <a href="projects/social-media-lite.html" class="hero-slide is-active" aria-label="Explore SocialMediaLite" aria-hidden="false">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>01 — 07</span></div>
-                <img src="assets/images/thumbnails/social-media-lite.webp" alt="Illustration of SocialMediaLite REST API, authentication, profiles, posts and SQLite database" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">BACKEND ENGINEERING</span><h2>SocialMediaLite</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
-        <a href="projects/career-website.html" class="hero-slide" aria-label="Explore Full-Stack Portfolio" aria-hidden="true" tabindex="-1">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>02 — 07</span></div>
-                <img src="assets/images/thumbnails/portfolio.webp" alt="Illustration of the portfolio frontend, Express API and message delivery" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">FULL-STACK DEVELOPMENT</span><h2>Full-Stack Portfolio</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
-        <a href="projects/dataset-privacy.html" class="hero-slide" aria-label="Explore Differential Privacy" aria-hidden="true" tabindex="-1">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>03 — 07</span></div>
-                <img src="assets/images/thumbnails/differential-privacy.webp" alt="Differential Privacy project artwork" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">DATA PRIVACY &amp; ANALYTICS</span><h2>Differential Privacy</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
-        <a href="projects/database-query-tool.html" class="hero-slide" aria-label="Explore Database Query Tool" aria-hidden="true" tabindex="-1">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>04 — 07</span></div>
-                <img src="assets/images/thumbnails/database-query.webp" alt="Database Query Tool project artwork" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">CLOUD DATABASES &amp; PARSING</span><h2>Database Query Tool</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
-        <a href="projects/gym-operations.html" class="hero-slide" aria-label="Explore Gym Operations Lab" aria-hidden="true" tabindex="-1">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>05 — 07</span></div>
-                <img src="assets/images/thumbnails/gym-operations.webp" alt="Gym Operations Lab project artwork" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">PRODUCT DISCOVERY · IN PROGRESS</span><h2>Gym Operations Lab</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
-        <a href="projects/catamount-cpu.html" class="hero-slide" aria-label="Explore Catamount CPU" aria-hidden="true" tabindex="-1">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>06 — 07</span></div>
-                <img src="assets/images/thumbnails/catamount-cpu.webp" alt="Catamount CPU project artwork" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">COMPUTER ARCHITECTURE</span><h2>Catamount CPU</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
-        <a href="projects/coders-of-catan.html" class="hero-slide" aria-label="Explore Coders of Catan" aria-hidden="true" tabindex="-1">
-            <div class="visual-frame">
-                <div class="visual-top"><span>SELECTED WORK</span><span>07 — 07</span></div>
-                <img src="assets/Coders-of-Catan.png" alt="Coders of Catan project artwork" class="hero-art">
-                <div class="visual-bottom"><div><span class="visual-label">TEAM DEVELOPMENT</span><h2>Coders of Catan</h2></div><span class="visual-arrow">↗</span></div>
-            </div>
-        </a>
+<body id="top">
+<a class="skip" href="#main-content">Skip to content</a>
+<header>
+  <canvas aria-hidden="true"></canvas>
+  <canvas id="flight" aria-hidden="true"></canvas>
+</header>
+<nav class="home-nav" aria-label="Main">
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener" aria-label="Résumé (PDF)">Résumé</a>
+  <a href="#contact">Contact</a>
+</nav>
+<div class="spread">
+<aside>
+  <h1><img class="name-moon" src="assets/images/crescent.svg" alt="" width="32" height="32">Tristin W. Houston</h1>
+  <div class="role">Software Developer</div>
+  <div class="place">Burlington, Vermont</div>
+  <div class="links"><a href="https://github.com/houstontristin-oss">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/tristinhoustonsoftware/">LinkedIn ↗</a>
+  <a href="mailto:houstontristin@gmail.com">Email ↗</a></div>
+</aside>
+<main id="main-content" tabindex="-1">
+<section id="about">
+  <h2>About</h2>
+  <p>I value simplicity and functionality in the software I build. I strive to break down complex problems into manageable pieces to write clean, maintainable code that others can easily understand and build upon.</p>
+  <p>Through my academic, professional, and team-based experiences, I’ve developed an appreciation for collaboration, thoughtful design, and continuous improvement. I’m currently seeking a full-time software engineering position where I can contribute to meaningful projects and continue growing as a developer.</p>
+  <a href="about.html">More about me <span class="forward" aria-hidden="true">→</span></a>
+</section>
+<section id="projects">
+  <h2>Selected work</h2>
+  <a class="project" href="projects/gym-operations.html">
+    <h3>Gym Operations Lab</h3>
+    <p>I’m using fictional member and waiver records to test check-in scenarios I encounter at work.</p>
+    <small>Python · Pytest · GitHub Actions</small>
+  </a>
+  <a class="project" href="projects/social-media-lite.html">
+    <h3>SocialMediaLite</h3>
+    <p>I took a command-line app and built an API around it. Sign in, follow someone, and their posts appear in your feed.</p>
+    <small>FastAPI · SQLite · Python</small>
+  </a>
+  <a class="project" href="projects/dataset-privacy.html">
+    <h3>Differential Privacy</h3>
+    <p>My team explored how much privacy we spend when we ask the same dataset a series of questions. I compared two ways of calculating that cost.</p>
+    <small>Python · Data analysis</small>
+  </a>
+  <a class="project" href="projects/dracclivity.html">
+    <h3>Dracclivity</h3>
+    <p>A pixel art platformer about a dragon’s climb. I’m working on how movement, physics and animation come together to make a jump feel right.</p>
+    <small>Godot · GDScript · Pixel art</small>
+  </a>
+  <details class="more-work">
+    <summary><span class="show-label">Show all ↓</span><span class="hide-label">Show less ↑</span></summary>
+    <div class="work-reveal">
+    <a class="project" href="projects/career-website.html">
+      <h3>Full-Stack Portfolio</h3>
+      <p>I built the site you’re on and a separate API that validates contact messages and tracks delivery errors.</p>
+      <small>JavaScript · Node.js · Express</small>
+    </a>
+    <a class="project" href="projects/database-query-tool.html">
+      <h3>Database Query Tool</h3>
+      <p>My team built a way to search prediction markets using SQL-like expressions. I worked on retrieving records and filtering empty values.</p>
+      <small>Python · PyParsing · Firestore</small>
+    </a>
+    <a class="project" href="projects/databases.html">
+      <h3>Gym Management Database</h3>
+      <p>I designed a seven-table database and built a web app to explore class attendance and see which sessions filled up.</p>
+      <small>SQLite · Flask · Matplotlib</small>
+    </a>
+    <a class="project" href="projects/catamount-cpu.html">
+      <h3>Catamount CPU</h3>
+      <p>Three classmates and I simulated a 16-bit processor, from reading an instruction to writing the result back to memory.</p>
+      <small>Python · Assembly · Computer architecture</small>
+    </a>
+    <a class="project" href="projects/coders-of-catan.html">
+      <h3>Coders of Catan</h3>
+      <p>I worked on the hex board, animated dice and turn displays while my teammates built the game logic.</p>
+      <small>Python · Arcade · Team development</small>
+    </a>
+    <a href="projects.html">Browse the project gallery <span class="forward" aria-hidden="true">→</span></a>
     </div>
-    <div class="carousel-dots" role="group" aria-label="Choose featured project">
-        <button class="carousel-dot is-active" type="button" aria-label="Show SocialMediaLite" aria-pressed="true"></button>
-        <button class="carousel-dot" type="button" aria-label="Show Full-Stack Portfolio" aria-pressed="false"></button>
-        <button class="carousel-dot" type="button" aria-label="Show Differential Privacy" aria-pressed="false"></button>
-        <button class="carousel-dot" type="button" aria-label="Show Database Query Tool" aria-pressed="false"></button>
-        <button class="carousel-dot" type="button" aria-label="Show Gym Operations Lab" aria-pressed="false"></button>
-        <button class="carousel-dot" type="button" aria-label="Show Catamount CPU" aria-pressed="false"></button>
-        <button class="carousel-dot" type="button" aria-label="Show Coders of Catan" aria-pressed="false"></button>
-    </div>
-
-    <div class="hero-decoration">01 / 26</div>
-
-</div>
-
-
-
-
-        </section>
-
-        <section class="intro-strip">
-            <div class="container intro-strip-inner">
-                <span>CURIOUS BY NATURE.</span>
-                <span>ALWAYS LEARNING.</span>
-                <span>BUILT THROUGH EXPERIENCE.</span>
-            </div>
-        </section>
-
-        <section class="section container" id="about">
-            <div class="section-heading">
-                <span class="eyebrow">01 / ABOUT ME</span>
-                <h2>A little about<br>how I work<span>.</span></h2>
-            </div>
-
-            <div class="about-content">
-                <p>
-                    I approach engineering with curiosity, attention to detail, and a
-                    willingness to learn. I enjoy collaborating with others, breaking
-                    down difficult problems, and seeing ideas through from concept to delivery.
-                </p>
-                <div class="about-actions">
-                    <a href="resume.html" class="text-link">
-                        More about my experience <span>↗</span>
-                    </a>
-
-                    <a href="about.html" class="button button-primary">
-                        More About Me <span>↗</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section toolkit-section">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">02 / TOOLKIT</span>
-                    <h2>Tools of<br>the trade<span>.</span></h2>
-                </div>
-
-                <div class="toolkit-grid">
-                    <div class="toolkit-group">
-                        <h3>LANGUAGES</h3>
-                        <p>Python · JavaScript · SQL · C · C++ · Java · HTML5 · CSS3 · PHP · GDScript · Assembly</p>
-                    </div>
-
-                    <div class="toolkit-group">
-                        <h3>WEB &amp; BACKEND</h3>
-                        <p>Node.js · Express.js · Flask · REST APIs · HTTP · JSON · CORS · Responsive Design</p>
-                    </div>
-
-                    <div class="toolkit-group">
-                        <h3>DATA &amp; DATABASES</h3>
-                        <p>MySQL · SQLite · Google Cloud Firestore · Relational Database Design · Pandas · NumPy · Matplotlib · Tableau · Excel</p>
-                    </div>
-
-                    <div class="toolkit-group">
-                        <h3>CLOUD &amp; DEPLOYMENT</h3>
-                        <p>Firebase · GitHub Actions (CI) · Render · GitHub Pages · Formspree</p>
-                    </div>
-
-                    <div class="toolkit-group">
-                        <h3>SOFTWARE ENGINEERING</h3>
-                        <p>OOP · Data Structures &amp; Algorithms · Unit &amp; Integration Testing · Debugging &amp; Troubleshooting · Multithreading · Query Parsing (PyParsing) · Godot · Python Arcade</p>
-                    </div>
-
-                    <div class="toolkit-group">
-                        <h3>DEVELOPMENT TOOLS</h3>
-                        <p>Git · GitHub · npm · curl · VS Code · Visual Studio · PyCharm · Jupyter Notebook · macOS · Windows · Linux Fundamentals</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-<section class="section container" id="contact">
-    <div class="contact-panel">
-        <span class="eyebrow">03 / GET IN TOUCH</span>
-
-        <h2>Have something<br>in mind<span>?</span></h2>
-
-        <p>
-            I'm always interested in connecting, learning about
-            opportunities, and discussing interesting projects.
-        </p>
-
-        <button type="button" class="button button-primary"
+  </details>
+</section>
+<section id="resume">
+  <h2>Résumé</h2>
+  <p>My background in software development, team projects and member services.</p>
+  <div class="links"><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" download="Tristin-Houston-Resume.pdf">Download PDF ↓</a></div>
+</section>
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Have a problem you’d like a hand with? I’d love to hear what you’re building.</p>
+  <button type="button" class="button button-primary"
                 id="contact-form-toggle"
                 aria-expanded="false"
                 aria-controls="contact-form-container">
-            Get In Touch <span>↗</span>
+            Get In Touch <span class="forward" aria-hidden="true">→</span>
         </button>
 
         <div id="contact-form-container" hidden>
@@ -260,12 +147,12 @@
 
                     <div class="form-field form-field-full">
                         <label for="contact-message">Message</label>
-                        <textarea id="contact-message" name="message"
+                        <textarea id="contact-message" aria-describedby="character-count" name="message"
                                   rows="5" maxlength="500"
                                   placeholder="Write your message..."
                                   required></textarea>
 
-                        <div class="character-count" aria-live="polite">
+                        <div class="character-count" id="character-count">
                             <span id="message-count">0</span> / 500
                         </div>
                     </div>
@@ -274,44 +161,34 @@
                 <!-- Spam protection -->
                 <input type="text" name="_gotcha"
                        tabindex="-1" autocomplete="off"
-                       class="form-honeypot">
+                       class="form-honeypot" aria-hidden="true">
 
                 <button type="submit" class="button button-primary"
                         id="contact-submit">
-                    Send Message <span>↗</span>
+                    Send Message <span class="forward" aria-hidden="true">→</span>
                 </button>
 
                 <p id="contact-status" class="contact-status"
                    role="status" aria-live="polite"></p>
             </form>
-        </div>
-    </div>
-
-    <div class="contact-socials">
-        <a href="https://github.com/houstontristin-oss"
-           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
-        <a href="https://www.linkedin.com/in/tristinhoustonsoftware/"
-           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </div>
+  </div>
 </section>
 
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <a href="index.html" class="logo">T.W.H<span>.</span></a>
-            <p>Designed & built by Tristin Houston · 2026</p>
-<div class="footer-socials">
-    <a href="https://github.com/houstontristin-oss" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    <a href="mailto:houstontristin@gmail.com">Email ↗</a>
+</main>
 </div>
-
-            <a href="#top">Back to top ↑</a>
-        </div>
-    </footer>
-
+<div class="reflection" aria-hidden="true"><canvas id="mirror"></canvas></div>
+<footer class="signature">
+  <div class="signature-row">
+    <a class="monogram" href="index.html">T.W.H<span>.</span></a>
+    <small>Designed &amp; built by Tristin W. Houston · 2026</small>
+    <div class="networks">
+      <a href="mailto:houstontristin@gmail.com" aria-label="Email Tristin" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5L12 13L22 5V20M2 5H5L12 10.5L19 5H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+      <a href="https://github.com/houstontristin-oss" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1A11 11 0 0 0 8.5 22.4V20c-3 .7-3.5-1.3-3.5-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3 .9.1-.7.4-1.2.8-1.5-2.5-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1a11 11 0 0 1 6.8 0c2.1-1.3 3-1 3-1 .6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.5 5.1-5 5.4.5.4.8 1.1.8 2.2v3.2A11 11 0 0 0 12 1Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.3"/><path d="M2.5 9h4v13h-4zM9 9h4v1.8c1-1.5 2.5-2.2 4.4-2.2 3.5 0 4.6 2.3 4.6 6V22h-4v-7c0-2-.6-2.8-2.2-2.8S13 13.3 13 15v7H9Z"/></svg></a>
+    </div>
+    <a href="#top">Back to the top ↑</a>
+  </div>
+</footer>
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

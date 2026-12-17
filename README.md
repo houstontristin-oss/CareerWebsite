@@ -1,428 +1,100 @@
-# CareerWebsite
+# Tristin W. Houston
 
-[![Backend CI](https://github.com/houstontristin-oss/CareerWebsite/actions/workflows/backend-ci.yml/badge.svg?branch=master)](https://github.com/houstontristin-oss/CareerWebsite/actions/workflows/backend-ci.yml)
+[Visit my portfolio](https://houstontristin-oss.github.io/CareerWebsite/) · [Explore my projects](https://houstontristin-oss.github.io/CareerWebsite/projects.html) · [Read my résumé](assets/Tristin-Resume.pdf)
 
-**A full-stack personal software development portfolio built with vanilla JavaScript and an independently deployed Node.js/Express API.**
+I built this site because a screenshot of a processor diagram doesn’t tell you much about what I did on a four-person team. I wanted you to be able to change two numbers, step through a program, and watch the values move through the registers.
 
-[Live Portfolio](https://houstontristin-oss.github.io/CareerWebsite/) · [API Health Check](https://careerwebsite-ym7a.onrender.com/api/health) · [GitHub Profile](https://github.com/houstontristin-oss) · [LinkedIn](https://www.linkedin.com/in/tristinhoustonsoftware/)
+I took that same approach with the rest of my work. I start with the problem, explain my part in solving it, and give you something to try when the project lends itself to a demo.
 
-## Overview
+![A dragon over a moonlit forest above my name and Burlington, Vermont](assets/images/portfolio-share.jpg)
 
-My Career Website showcases my education, technical skills, professional experience, and software development projects. It also serves as a practical study in building, integrating, testing, deploying, and maintaining a web application.
+## A few things to try
 
-Originally a static HTML, CSS, and JavaScript portfolio, the project evolved into a full-stack application with a dedicated Express API. The frontend is hosted on GitHub Pages, the backend on Render, and contact submissions are delivered through Formspree.
-
-Beyond building a functional website, my goal was to gain hands-on experience with the software development lifecycle: designing a client/server architecture, troubleshooting production infrastructure, validating API behavior, automating tests, and improving application observability.
-
-## Features
-
-### Frontend
-
-- Responsive, multi-page portfolio with home, about, projects, and résumé pages.
-- Dedicated project detail pages with artwork, technical descriptions, and source repository links.
-- Interactive three-slide project carousel with five-second automatic transitions, navigation dots, pause-on-hover/focus behavior, and reduced-motion awareness.
-- Mobile navigation and an expandable contact form with a live character counter, validation, submission feedback, and rate-limit error handling.
-- Automatic API endpoint selection for local development and production.
-
-### Backend
-
-- Express REST-style API with health and contact endpoints.
-- JSON request parsing and server-side input validation.
-- Cross-origin request handling with an environment-configured origin allowlist.
-- Honeypot-based spam prevention and contact rate limiting.
-- Formspree integration for message delivery.
-- Environment-specific configuration and reverse proxy handling.
-- Structured JSON logging with unique request identifiers and response durations.
-- Twelve automated integration tests and a GitHub Actions CI workflow.
-
-## Technology Stack
-
-| Layer | Technologies |
+| Project | What I wanted to show |
 | --- | --- |
-| Frontend | HTML5, CSS3, vanilla JavaScript |
-| Backend | Node.js 24, Express 5, CommonJS |
-| API integration | Fetch API, HTTP, JSON, CORS |
-| Abuse prevention | express-rate-limit, honeypot, input validation |
-| External service | Formspree |
-| Testing | Node.js test runner, strict assertions, mocked Fetch responses |
-| Observability | JSON logs, request UUIDs, HTTP status and duration tracking |
-| Development tooling | npm, Git, GitHub, curl |
-| Deployment | GitHub Pages, Render |
-| Continuous integration | GitHub Actions |
+| [Catamount CPU](https://houstontristin-oss.github.io/CareerWebsite/projects/catamount-cpu.html) | I broke a short program into steps so you can follow the instructions and inspect the registers. Try adding 255 and 255. |
+| [Gym Operations Lab](https://houstontristin-oss.github.io/CareerWebsite/projects/gym-operations.html) | At the gym, I sometimes have to check more than one place to answer a simple question about a waiver. I use fictional records to explore how that check could work in one place. |
+| [SocialMediaLite](https://houstontristin-oss.github.io/CareerWebsite/projects/social-media-lite.html) | I turned a command-line application into a REST API. In the preview, you can change who you follow and see which posts appear in your feed. |
+| [Database Query Tool](https://houstontristin-oss.github.io/CareerWebsite/projects/database-query-tool.html) | I made it possible to compare AND and OR against the same data and see exactly which records match. |
+| [This website](https://houstontristin-oss.github.io/CareerWebsite/projects/career-website.html) | I show how the contact form prepares a request and handles different outcomes without sending an email. |
 
-The portfolio does not use a frontend framework or its own database. Technologies showcased in individual project pages are distinct from the website's runtime dependencies.
+I built the previews in [JavaScript](assets/js/showcase.js) so they run in a browser with sample data. I link to the full implementations from the project pages.
 
-## Featured Projects
+## How I built the site
 
-| Project | Description |
+I use HTML, CSS and JavaScript for the frontend. GitHub Pages serves the files directly, so I can work on the entire layout without installing a frontend toolchain.
+
+The part I had the most fun with was getting the dragon to feel like it belongs in the landscape. In [night.js](assets/js/night.js), I let the head follow the pointer and constrain the distance between each pair of joints. That gives the tail time to follow a turn. I keep the distant ridges still and let the closest trees bend as the dragon passes. Each treetop springs back while its trunk stays planted.
+
+I limit the animation to about 30 frames per second when it’s flying on its own and up to 60 when it follows the pointer. I stop the loop when the sky leaves the viewport or the tab is hidden. For visitors who prefer reduced motion, I draw a still scene.
+
+### Contact form
+
+I run a separate Node.js and Express service on Render. I validate submissions, check a honeypot field and rate-limit requests before forwarding messages to Formspree. I log a request ID, HTTP status and duration so I can trace a failed request.
+
+| Endpoint | How I use it |
 | --- | --- |
-| [SocialMediaLite](projects/social-media-lite.html) | A database-backed social networking application modernized into a tested REST API with authentication, relational data models, and automated quality gates. |
-| [Full-Stack Portfolio](projects/career-website.html) | A responsive portfolio with a separately deployed Express backend, validated contact requests, automated integration tests, and request tracing. |
-| [Differential Privacy](projects/dataset-privacy.html) | A collaborative experimental study of privacy-preserving statistical queries and machine learning using the COMPAS dataset. |
-| [Gym Operations Lab](projects/gym-operations.html) | An independent, discovery-led engineering project exploring recurring operational problems in fitness facilities, with a focus on requirements and measurable outcomes. |
-| [Database Query Tool](projects/database-query-tool.html) | SQL-like query parsing and Firestore integration. |
-| [Catamount CPU](projects/catamount-cpu.html) | Team-built simulated 16-bit processor. |
-| [Dracclivity](projects/dracclivity.html) | An original 2D precision platformer in development using Godot and GDScript. |
-| [Coders of Catan](projects/coders-of-catan.html) | A team-developed Python/Arcade project featuring board rendering and interactive visual systems. |
-| [Database Systems](projects/databases.html) | An academic gym management database project using SQLite, Python, Flask, and attendance analytics. |
+| `GET /api/health` | I check whether Express is running. I verify email delivery separately. |
+| `POST /api/contact` | I send the name, email, subject, message and honeypot field as JSON. |
 
-## System Architecture
+## How I run it locally
 
-```mermaid
-flowchart TD
-    A["GitHub Pages: static portfolio"] -->|HTML, CSS, JavaScript| B["Visitor's browser"]
-    B -->|HTTPS JSON request| C["Render: Express API"]
-    C -->|Validated contact request| D["Formspree"]
-    D -->|Service response| C
-    C -->|JSON result| B
+I use Node.js 24 and Python 3.12. For a frontend-only review I start in the repository root with one command.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-The browser communicates with the Node.js API directly. GitHub Pages serves static assets and does not execute backend code.
+I open [localhost:8080](http://localhost:8080). For real contact submissions I also start the backend in a second terminal from the repository root.
 
-The frontend selects its API base URL according to the browser's hostname:
-
-| Environment | Frontend | API |
-| --- | --- | --- |
-| Local development | `http://localhost:8000` | `http://localhost:3000` |
-| Production | GitHub Pages | `https://careerwebsite-ym7a.onrender.com` |
-
-### Backend design
-
-The backend separates application construction from HTTP server startup:
-
-- **`app.js`** exports a `createApp()` factory responsible for configuring Express, middleware, API routes, and delivery integration.
-- **`server.js`** constructs the application and listens on the configured port.
-- **`tests/api.test.js`** creates isolated application instances on ephemeral localhost ports.
-
-The application factory accepts configuration and a Fetch implementation as dependencies. Tests inject a simulated Formspree client, allowing the real HTTP API to be exercised without delivering emails, consuming submission allowances, or requiring production credentials.
-
-### Contact request lifecycle
-
-1. Receive the browser's JSON request and generate a request identifier.
-2. Apply CORS middleware and parse the JSON body.
-3. Enforce the contact endpoint's rate limit.
-4. Reject spam honeypot values and validate field types, required values, lengths, and email format.
-5. Forward sanitized (trimmed) fields to Formspree.
-6. Return an appropriate JSON response and record the completed HTTP request.
-
-## API Reference
-
-Base URLs: `http://localhost:3000` (local) or `https://careerwebsite-ym7a.onrender.com` (production).
-
-| Method | Route | Purpose |
-| --- | --- | --- |
-| GET | `/api/health` | Verify the API is running. |
-| POST | `/api/contact` | Validate and forward a contact submission. |
-| OPTIONS | API paths | Handle browser CORS preflight requests. |
-
-### GET /api/health
-
-Example HTTP 200 response:
-
-```json
-{
-  "status": "success",
-  "message": "Portfolio backend is running!",
-  "timestamp": "2026-12-10T12:00:00.000Z"
-}
-```
-
-The timestamp is generated dynamically. The health endpoint is not subject to the contact rate limit.
-
-### POST /api/contact
-
-Requests use `Content-Type: application/json`.
-
-| Field | Required | Validation |
-| --- | --- | --- |
-| `name` | Yes | String, 1–100 characters after trimming |
-| `email` | Yes | String, basic email format, maximum 254 characters |
-| `subject` | No | String, maximum 150 characters |
-| `message` | Yes | String, 1–500 characters after trimming |
-| `_gotcha` | No | Honeypot; empty or omitted |
-
-Example request:
-
-```json
-{
-  "name": "Example Developer",
-  "email": "developer@example.com",
-  "subject": "Portfolio inquiry",
-  "message": "I'd like to learn more about your projects.",
-  "_gotcha": ""
-}
-```
-
-Successful response when Formspree accepts the submission:
-
-```json
-{
-  "status": "success",
-  "message": "Your message was submitted successfully!",
-  "delivery": "formspree"
-}
-```
-
-| Status code | Meaning |
-| --- | --- |
-| 200 | Successful health check or accepted contact submission |
-| 204 | Allowed CORS preflight |
-| 400 | Invalid contact fields or populated honeypot |
-| 403 | Disallowed CORS preflight |
-| 429 | Contact rate limit exceeded |
-| 502 | External delivery service returned an unsuccessful response |
-| 500 | Exception while attempting contact delivery |
-
-## Reliability and Abuse Prevention
-
-### Validation and CORS
-
-The backend validates requests independently of the browser, rejecting missing fields, unexpected types, excessive field lengths, malformed email addresses, and populated honeypot values.
-
-The CORS allowlist is configured separately for each environment. Local development permits the frontend on port 8000, and production permits the GitHub Pages origin. CORS is a browser access policy, not authentication or a substitute for server-side validation.
-
-### Rate limiting and reverse proxies
-
-The contact endpoint accepts up to **five requests per client IPv4 address or IPv6 subnet in a 15-minute window**. Excess requests return HTTP 429 and rate-limit response headers. The frontend displays a specific rate-limit message.
-
-The backend uses an in-memory rate-limit store, appropriate for a small single-instance application. Counters reset when the process restarts and are not shared across instances.
-
-Production proxy configuration was investigated using temporary diagnostics, comparing the detected IP against the actual client IP and testing a supplied forwarding header. The observed public Render request path required three trusted hops, while local development requires none. The diagnostic route was removed after verification. Proxy settings should be revalidated if the hosting architecture changes.
-
-### Structured logging and request tracing
-
-The application generates a unique UUID for each request and returns it in the `X-Request-Id` response header. Completed HTTP requests are logged as JSON, including the method, recognized endpoint, status code, severity, and elapsed time.
-
-Example entry:
-
-```json
-{
-  "timestamp": "2026-12-10T12:00:00.000Z",
-  "level": "info",
-  "event": "http_request",
-  "requestId": "c07e5487-89c5-4a8b-8719-703a42a5ba67",
-  "method": "GET",
-  "path": "/api/health",
-  "status": 200,
-  "durationMs": 3
-}
-```
-
-Formspree rejection and delivery-error events use the same request ID, enabling related log entries to be correlated. The application avoids including contact form contents or raw third-party error text in its structured logs.
-
-## Project Structure
-
-```text
-CareerWebsite/
-├── .github/
-│   └── workflows/
-│       └── backend-ci.yml
-├── backend/
-│   ├── app.js
-│   ├── server.js
-│   ├── package.json
-│   ├── package-lock.json
-│   └── tests/
-│       └── api.test.js
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   ├── js/
-│   │   └── main.js
-│   ├── images/
-│   │   ├── databases/
-│   │   └── dracclivity/
-│   ├── Tristin-Resume.pdf
-│   └── additional project artwork
-├── projects/
-│   ├── dracclivity.html
-│   ├── coders-of-catan.html
-│   └── databases.html
-├── index.html
-├── about.html
-├── projects.html
-├── resume.html
-├── .gitignore
-└── README.md
-```
-
-Generated dependency directories and local environment files are excluded from version control. The original root-level server prototype and previously tracked npm dependencies were removed during repository cleanup.
-
-## Local Development
-
-### Prerequisites
-
-- Git
-- Node.js 24 and npm
-- Python 3 (for serving the static frontend)
-- A modern browser and curl
-
-### 1. Clone and install
-
-```bash
-git clone https://github.com/houstontristin-oss/CareerWebsite.git
-cd CareerWebsite/backend
+```sh
+cd backend
 npm ci
+cp -n .env.example .env
 ```
 
-### 2. Configure the backend
+I replace the placeholder in `FORMSPREE_URL` with my own Formspree endpoint in `backend/.env`. The copy command preserves an existing configuration. I keep that file out of Git.
 
-Create a local `backend/.env` file:
-
-```dotenv
-PORT=3000
-FORMSPREE_URL=https://formspree.io/f/your-form-id
-ALLOWED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
-TRUST_PROXY_HOPS=0
+```sh
+node --env-file=.env server.js
 ```
 
-Replace the example Formspree URL with an endpoint you control. The current application requires a nonempty `FORMSPREE_URL` to start.
+I check [localhost:3000/api/health](http://localhost:3000/api/health) first. If the form still fails, I look at the request method in the backend logs. I ran into this when I switched my frontend from port 8000 to 8080. The health check passed, but the browser’s `OPTIONS` request returned `403` before it could send the message. Adding the exact frontend origin to `ALLOWED_ORIGINS` and restarting Express fixed it.
 
-Do not commit the local environment file. Node.js loads it natively using its environment-file command-line option.
+## How I test changes
 
-### 3. Start the backend
+From the repository root I run these checks before pushing.
 
-From the `backend/` directory:
-
-```bash
-npm start
+```sh
+python3 tests/portfolio/links.py
+node tests/portfolio/interactions.cjs
+node tests/portfolio/flight.cjs
+(cd backend && npm ci && npm test)
 ```
 
-For development with automatic restarts:
+For browser tests I leave the frontend running, use a Python virtual environment with Playwright installed, and have Google Chrome available.
 
-```bash
-npm run dev
+```sh
+python3 -m pip install 'playwright>=1.55,<2'
+python3 tests/portfolio/browser.py
 ```
 
-### 4. Start the frontend
+My [frontend workflow](.github/workflows/portfolio-frontend.yml) checks five viewport widths from 320 to 1440 pixels, keyboard navigation and contact form responses. I intercept submissions in the browser tests so a test run never fills my inbox. I also run the [backend tests](.github/workflows/backend-ci.yml) separately.
 
-In a separate terminal, from the repository root:
+### Lighthouse results
 
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+I recorded these mobile scores in [frontend run #2](https://github.com/houstontristin-oss/CareerWebsite/actions/runs/49943107686) on December 16, 2026. I used Lighthouse 12.8.2 against the local server in CI, before adding smaller gallery thumbnails. I keep this baseline separate from live-site measurements.
 
-Open [http://localhost:8000](http://localhost:8000). The browser will use the local API on port 3000.
+| Page | Performance | Accessibility | Best practices | SEO | Largest contentful paint |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home | 100 | 100 | 100 | 100 | 1.2 s |
+| Projects | 98 | 100 | 100 | 100 | 2.4 s |
+| Catamount CPU | 100 | 100 | 100 | 100 | 1.3 s |
 
-The static frontend requires no npm installation or build step.
-
-## Testing
-
-### Automated integration tests
-
-From the backend directory:
-
-```bash
-npm test
-```
-
-The suite uses Node.js's built-in test runner and assertion library to exercise real HTTP responses with injected, simulated Formspree delivery.
-
-| Test coverage | Expected behavior |
-| --- | --- |
-| Health check | HTTP 200 with success and timestamp |
-| Allowed CORS origin | HTTP 204 and matching CORS header |
-| Unlisted CORS origin | HTTP 403 |
-| Missing fields | HTTP 400 |
-| Invalid email | HTTP 400 |
-| Honeypot | HTTP 400 |
-| Excessive message length | HTTP 400 |
-| Invalid data type | HTTP 400 |
-| Valid contact payload | HTTP 200; verify forwarded payload |
-| Upstream delivery failure | HTTP 502 |
-| Contact rate limiting | Sixth request returns HTTP 429; health still works |
-| Request tracing | Distinct response request identifiers |
-
-All twelve tests have been verified locally. Structured logs for simulated failures are expected during tests. No real Formspree messages are sent.
-
-### Manual API checks
-
-```bash
-curl -i http://localhost:3000/api/health
-```
-
-To test validation without sending a real message:
-
-```bash
-curl -i -X POST http://localhost:3000/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{}'
-```
-
-To inspect production CORS behavior:
-
-```bash
-curl -i -X OPTIONS https://careerwebsite-ym7a.onrender.com/api/contact \
-  -H "Origin: https://houstontristin-oss.github.io" \
-  -H "Access-Control-Request-Method: POST" \
-  -H "Access-Control-Request-Headers: content-type"
-```
-
-To inspect the production health endpoint:
-
-```bash
-curl -i https://careerwebsite-ym7a.onrender.com/api/health
-```
-
-## Continuous Integration
-
-The [Backend CI workflow](.github/workflows/backend-ci.yml) runs on pushes to `master`, pull requests targeting `master`, and manual triggers.
-
-```mermaid
-flowchart TD
-    A["Push or pull request"] --> B["GitHub Actions runner"]
-    B --> C["Checkout and Node.js 24"]
-    C --> D["npm ci"]
-    D --> E["npm test"]
-    E --> F["Pass or fail"]
-```
-
-The workflow installs locked backend dependencies and executes the integration test suite on a GitHub-hosted Linux runner. Mocked delivery and isolated test configuration eliminate the need for production environment variables in CI.
-
-This is continuous integration; the Render service's deployment process is separate and is not currently gated by the CI result.
+The gallery’s first thumbnail was the largest visible element in its report. I now give that image priority and provide smaller image sizes so phones can download fewer bytes. For my manual review, I check the gallery on a phone and navigate the demos with a keyboard.
 
 ## Deployment
 
-| Setting | Frontend | Backend |
-| --- | --- | --- |
-| Host | GitHub Pages | Render |
-| Application | Static website | Node.js/Express web service |
-| Source | Repository root | `backend/` |
-| Build command | No compilation required | `npm install` |
-| Start command | Not applicable | `npm start` |
-| Port | HTTPS | Environment-provided `PORT` |
+I publish the frontend from `master` through GitHub Pages. For the backend I use `backend/` as the Render root, install dependencies with `npm ci` and start Express with `npm start`. I set the Formspree endpoint, allowed origins and proxy configuration in Render. The GitHub Pages origin is `https://houstontristin-oss.github.io` without the repository path.
 
-### Render configuration
-
-| Variable | Production configuration |
-| --- | --- |
-| `PORT` | Provided by Render |
-| `FORMSPREE_URL` | Portfolio's Formspree endpoint |
-| `ALLOWED_ORIGINS` | `https://houstontristin-oss.github.io` |
-| `TRUST_PROXY_HOPS` | `3` for the verified public request path |
-
-The server listens on `0.0.0.0` so it can receive requests from Render's proxy. Configuration is managed through Render rather than committed environment files.
-
-## Engineering Experience
-
-This project provided practical experience across the software development lifecycle:
-
-- **Application design:** responsive frontend development, client/server separation, REST-style endpoints, and dependency injection.
-- **Backend engineering:** input validation, error handling, rate limiting, environment management, and third-party API integration.
-- **Production troubleshooting:** diagnosing cross-origin failures, verifying deployments, resolving Git branch divergence, investigating reverse proxy behavior, and identifying stale local server processes.
-- **Quality assurance:** manual HTTP testing with curl, automated integration tests, external-service mocking, and regression testing.
-- **DevOps:** independently hosting frontend and backend components, managing dependencies with npm, incorporating GitHub Actions, and diagnosing a CI failure caused by incomplete committed files.
-- **Observability:** structured logs, request tracing, response timing, and correlating upstream failures with individual requests.
-
-## Future Improvements
-
-- Introduce a CI-gated deployment process.
-- Add automated tests for transport exceptions and additional API edge cases.
-- Consider persistent rate-limit storage if scaling beyond one backend instance.
-- Expand application monitoring, accessibility checks, and performance testing.
-
-## Author
-
-**Tristin Houston** — Software developer with a background in computer science and information systems.
-
-[Portfolio](https://houstontristin-oss.github.io/CareerWebsite/) · [GitHub](https://github.com/houstontristin-oss) · [LinkedIn](https://www.linkedin.com/in/tristinhoustonsoftware/)
+After deployment I check the [live health endpoint](https://careerwebsite-ym7a.onrender.com/api/health), open the résumé, and send a message from the deployed site to confirm it reaches my inbox.

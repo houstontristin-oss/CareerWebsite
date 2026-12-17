@@ -4,15 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A four-person team project simulating a custom 16-bit processor in Python, including an assembler, arithmetic logic unit, register management, and instruction execution.">
-    <title>Catamount CPU | Tristin</title>
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/projects/catamount-cpu.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Catamount CPU | Tristin W. Houston">
+    <meta property="og:description" content="A four-person team project simulating a custom 16-bit processor in Python, including an assembler, arithmetic logic unit, register management, and instruction execution.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/projects/catamount-cpu.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Catamount CPU | Tristin W. Houston</title>
+    <link rel="icon" href="../assets/images/crescent.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script src="../assets/js/main.js" defer></script>
+<link rel="stylesheet" href="../assets/css/finish.css">
+<script defer src="../assets/js/showcase.js"></script>
 </head>
-<body>
+<body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
 <header class="site-header">
-    <nav class="navbar container">
-        <a href="../index.html" class="logo">T.W.H<span>.</span></a>
+    <nav aria-label="Main" class="navbar container">
+        <a href="../index.html" class="logo"><img width="26" height="26" src="../assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
         <button class="menu-toggle" aria-label="Toggle navigation"
                 aria-expanded="false" aria-controls="nav-links">
@@ -23,118 +38,75 @@
             <li><a href="../index.html">Home</a></li>
             <li><a href="../about.html">About</a></li>
             <li><a href="../projects.html" class="active">Projects</a></li>
-            <li><a href="../resume.html">Resume</a></li>
-            <li><a href="../index.html#contact" class="nav-contact">Let's Talk ↗</a></li>
+            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
+            <li><a href="../index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
     </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
-    <section class="detail-hero container">
+    <section class="detail-hero container featured">
         <a href="../projects.html" class="back-link">← Back to Projects</a>
         <span class="eyebrow">07 / COMPUTER ARCHITECTURE / TEAM PROJECT</span>
         <h1>Catamount CPU<span>.</span></h1>
-        <p class="detail-lead">A Python-based 16-bit processor simulation developed collaboratively by a team of four for a Computer Organization course at the University of Vermont.</p>
+        <p class="detail-lead">A 16-bit computer built in Python. Our four-person team connected a custom assembler, registers, an arithmetic unit and separate instruction and data memories.</p>
+        <p class="my-role"><strong>My role</strong> I helped integrate components and debug how instructions moved between them.</p>
         <div class="detail-tags">
             <span>Python</span>
             <span>Assembly</span>
             <span>Computer Architecture</span>
             <span>Team of Four</span>
         </div>
-        <div class="project-repo-action">
-            <a href="https://github.com/houstontristin-oss/CatamountProcessingUnit" class="button button-primary"
-               target="_blank" rel="noopener noreferrer">
-                View Source Code on GitHub <span>↗</span>
-            </a>
-        </div>
-        <div class="catan-feature-art">
-            <img src="../assets/images/catamount-cpu.svg" alt="Illustrated fetch, decode and execute cycle of a 16-bit processor" class="catan-cover">
-        </div>
-        <p class="image-caption">CONCEPTUAL PROJECT ILLUSTRATION</p>
-    </section>
+        <section class="bench" data-demo="cpu" aria-labelledby="preview-name" hidden>
+          <span class="eyebrow">Illustrative simulation · simplified instructions</span>
+          <h2 id="preview-name">Step through an addition</h2>
+          <div class="stage-line" id="stages"><span>Fetch</span><span>Decode</span><span>Execute</span><span>Write</span></div>
+<div class="bench-grid">
+ <div><ol class="program"><li>LOAD R1, 7</li><li>LOAD R2, 5</li><li>ADD R3, R1, R2</li><li>STORE R3, [8]</li></ol>
+ <div class="actions"><button id="step">Step →</button><button id="run">Run to end</button><button id="reset">Reset</button></div></div>
+ <div>
+   <div class="operands">
+     <input aria-label="First number" type="range" min="0" max="255" value="7" id="left">
+     <output for="left right" id="operands"></output>
+     <input aria-label="Second number" type="range" min="0" max="255" value="5" id="right">
+   </div>
+   <div id="registers"></div>
+ </div>
+</div>
+          <p class="readout" role="status"></p>
+        </section>
+        <p class="bench-note">Choose two numbers with the sliders. Each row shows a 16-bit value, with gold squares for ones. After the final write, memory address 8 holds the same value as R3.</p>
 
-    <section class="detail-content container">
-        <div class="detail-section">
-            <span class="eyebrow">01 / OVERVIEW</span>
-            <h2>Understanding how processors work<span>.</span></h2>
-            <p>Our four-person team developed the Catamount Processing Unit for CS 2210: Computer Organization at the University of Vermont. The project models a 16-bit processor with separate instruction and data memories, following a Harvard architecture.</p>
-            <p>Rather than treating the processor as a black box, we worked with the components that make instruction execution possible: registers, memory, instruction encoding, arithmetic and control flow. The simulator was developed from course-provided starter code.</p>
-        </div>
-        <div class="detail-section">
-            <span class="eyebrow">02 / TECHNICAL IMPLEMENTATION</span>
-            <h2>From assembly to execution<span>.</span></h2>
-            <p>The project brings together independent components that cooperate to execute assembly programs.</p>
-            <div class="contribution-list">
-                <article>
-                    <span class="contribution-number">01</span>
-                    <div>
-                        <h3>Custom assembler</h3>
-                        <p>Translates assembly mnemonics and operands into 16-bit machine instructions and resolves program labels.</p>
-                    </div>
-                </article>
-                <article>
-                    <span class="contribution-number">02</span>
-                    <div>
-                        <h3>Arithmetic logic unit</h3>
-                        <p>Performs arithmetic, bitwise and shift operations and maintains processor status flags.</p>
-                    </div>
-                </article>
-                <article>
-                    <span class="contribution-number">03</span>
-                    <div>
-                        <h3>Registers and memory</h3>
-                        <p>Models general-purpose registers, specialized processor registers, and separate instruction and data memory.</p>
-                    </div>
-                </article>
-                <article>
-                    <span class="contribution-number">04</span>
-                    <div>
-                        <h3>Instruction execution</h3>
-                        <p>Brings instruction fetching, decoding, arithmetic, memory access, branches and subroutine control into the processor simulation.</p>
-                    </div>
-                </article>
-                <article>
-                    <span class="contribution-number">05</span>
-                    <div>
-                        <h3>Automated tests</h3>
-                        <p>The repository includes component-level tests for the assembler, CPU, ALU, register file, instruction set, and memory, plus example assembly programs.</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-        <div class="detail-section">
-            <span class="eyebrow">03 / COLLABORATION &amp; LEARNING</span>
-            <h2>Building a system as a team<span>.</span></h2>
-            <p>Working within a four-person team gave me experience integrating components in a shared codebase, debugging at subsystem boundaries, and connecting software-level instructions to processor behavior.</p>
-            <p>This project strengthened my understanding of modular programming, object-oriented design, low-level computing concepts, and testable software components.</p>
-        </div>
-
+        <details class="evidence"><summary>View the project diagram</summary><div class="catan-feature-art">
+            <img decoding="async" width="1200" height="1000" loading="lazy" src="../assets/images/catamount-cpu.svg" alt="Illustrated fetch, decode and execute cycle of a 16-bit processor" class="catan-cover">
+        </div></details>
+        <a class="text-link" href="https://github.com/houstontristin-oss/CatamountProcessingUnit" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View source on GitHub <span class="forward" aria-hidden="true">→</span></a>
     </section>
 
     <section class="next-project">
         <div class="container">
             <span class="eyebrow">KEEP EXPLORING</span>
             <h2>Back to the collection<span>.</span></h2>
-            <a href="../projects.html" class="button button-primary">All Projects ↗</a>
+            <a href="../projects.html" class="button button-primary">All Projects <span class="forward" aria-hidden="true">→</span></a>
         </div>
     </section>
 
 </main>
 
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <a href="../index.html" class="logo">T.W.H<span>.</span></a>
-        <p>Designed & built by Tristin · 2026</p>
-<div class="footer-socials">
-    <a href="https://github.com/houstontristin-oss" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    <a href="mailto:houstontristin@gmail.com">Email ↗</a>
-</div>
-
-        <a href="../projects.html">All Projects ↑</a>
+<footer class="signature">
+  <div class="signature-row">
+    <a class="monogram" href="../index.html">T.W.H<span>.</span></a>
+    <small>Designed &amp; built by Tristin W. Houston · 2026</small>
+    <div class="networks">
+      <a href="mailto:houstontristin@gmail.com" aria-label="Email Tristin" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5L12 13L22 5V20M2 5H5L12 10.5L19 5H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+      <a href="https://github.com/houstontristin-oss" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1A11 11 0 0 0 8.5 22.4V20c-3 .7-3.5-1.3-3.5-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3 .9.1-.7.4-1.2.8-1.5-2.5-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1a11 11 0 0 1 6.8 0c2.1-1.3 3-1 3-1 .6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.5 5.1-5 5.4.5.4.8 1.1.8 2.2v3.2A11 11 0 0 0 12 1Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.3"/><path d="M2.5 9h4v13h-4zM9 9h4v1.8c1-1.5 2.5-2.2 4.4-2.2 3.5 0 4.6 2.3 4.6 6V22h-4v-7c0-2-.6-2.8-2.2-2.8S13 13.3 13 15v7H9Z"/></svg></a>
     </div>
+    <a href="#top">Back to the top ↑</a>
+  </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

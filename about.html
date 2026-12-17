@@ -5,19 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Learn more about Tristin Houston, his technical background, and approach to problem-solving.">
+    <meta name="description" content="Learn more about Tristin W. Houston, his technical background, and approach to problem-solving.">
 
-    <title>About Me | Tristin Houston</title>
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="About Me | Tristin W. Houston">
+    <meta property="og:description" content="Learn more about Tristin W. Houston, his technical background, and approach to problem-solving.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/about.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>About Me | Tristin W. Houston</title>
+    <link rel="icon" href="assets/images/crescent.svg" type="image/svg+xml">
 
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="assets/js/main.js" defer></script>
+<link rel="stylesheet" href="assets/css/finish.css">
 </head>
 
-<body>
+<body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
     <header class="site-header">
-        <nav class="navbar container">
-            <a href="index.html" class="logo">T.W.H<span>.</span></a>
+        <nav aria-label="Main" class="navbar container">
+            <a href="index.html" class="logo"><img width="26" height="26" src="assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
             <button class="menu-toggle" aria-label="Toggle navigation"
                     aria-expanded="false" aria-controls="nav-links">
@@ -27,150 +41,87 @@
 
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="about.html" aria-current="page" class="active">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="index.html#contact" class="nav-contact">Let's Talk <span>↗</span></a></li>
+                <li><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
+                <li><a href="index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-
-        <section class="page-hero container">
-
-            <span class="eyebrow">
-                <span class="status-dot"></span>
-                A LITTLE ABOUT ME
-            </span>
-
-            <h1>
-                Curious by nature.<br>
-                Practical by approach.<br>
-                <span>Always improving.</span>
-            </h1>
-
-            <p>
-                I'm Tristin Houston, a Computer Science and Information
-                Systems student at the University of Vermont, graduating
-                in December 2026. I enjoy solving problems, understanding
-                how things work, and building things that serve a purpose.
-            </p>
-
-        </section>
-
-
-        <section class="detail-content container">
-
-            <div class="detail-section">
-
-                <span class="eyebrow">01 / HOW I WORK</span>
-
-                <h2>
-                    Understanding the problem.
-                    <span>Building the solution.</span>
-                </h2>
-
-                <p>
-                    I like getting to the root of a problem rather than
-                    simply addressing the symptoms. I'm comfortable
-                    experimenting, troubleshooting, researching unfamiliar
-                    technologies, and learning as I go. I value thoughtful
-                    solutions, attention to detail, and understanding
-                    why something works.
-                </p>
-
-            </div>
-
-
-            <div class="detail-section">
-
-                <span class="eyebrow">02 / MY BACKGROUND</span>
-
-                <h2>
-                    Technical skills.
-                    <span>People-first thinking.</span>
-                </h2>
-
-                <p>
-                    My experience combines computer science, independent
-                    technical projects, and several years of customer-facing
-                    work. I've learned to approach challenges from both
-                    technical and human perspectives: understanding the
-                    problem, communicating clearly, and finding practical
-                    solutions.
-                </p>
-
-            </div>
+    <main id="main-content" tabindex="-1" class="bio">
+    <section class="portrait container">
+      <div>
+        <span class="eyebrow">About me</span>
+        <h1>Hi, I’m <em>Tristin.</em></h1>
+        <p>I’m a software developer in Burlington, Vermont. I studied Computer Science and Information Systems at the University of Vermont.</p>
+        <p>I started tinkering with computers in 2013, when I was ten. In 2019, during my junior year of high school, I wrote my first lines of code in Java.</p>
+        <p>Outside of work, I’m usually lifting, going for a run or playing Dungeons &amp; Dragons with friends. I also love exploring Japanese culture. That’s me taking a walk through the back streets of Kusatsu Onsen in Gunma, Japan.</p>
+      </div>
+      <figure>
+        <img decoding="async" class="kusatsu" src="assets/images/kusatsu.webp" alt="Me in a green and cream yukata on a lantern-lit street in Kusatsu Onsen" width="1189" height="1323">
+      </figure>
+    </section>
+    <section class="roots container">
+      <a class="local-map" href="https://www.openstreetmap.org/#map=9/44.475/-73.212" aria-label="Explore Burlington, Vermont on OpenStreetMap">
+        <svg viewBox="0 0 360 245" role="img" aria-label="Burlington on the western side of Vermont">
+          <defs>
+            <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M0 30V0H30" fill="none" stroke="#383d46" stroke-width=".8"/>
+            </pattern>
+            <path id="vt" d="M135 17L264 16 264 25 259 30 264 39 258 49 246 56 242 63 229 66 225 79 229 92 222 103 222 117 216 128 220 141 216 149 222 168 218 182 224 192 219 205 224 226 163 227 162 155 156 151 159 141 153 138 150 116 146 106 150 89 144 79 146 67 139 56 143 44Z"/>
+            <clipPath id="state"><use href="#vt"/></clipPath>
+          </defs>
+          <rect width="360" height="245" fill="url(#grid)"/>
+          <use href="#vt" fill="#343e47" stroke="#9eafba"/>
+          <g clip-path="url(#state)" fill="none" stroke="#748492" opacity=".55">
+            <path d="M156 0Q185 61 170 103T183 242 M175 0Q196 47 181 98T197 242 M189 0Q209 57 196 98T212 242 M210 0Q229 52 210 98T226 242"/>
+          </g>
+          <path d="M149 62L120 93H30" fill="none" stroke="#eac892"/>
+          <circle cx="149" cy="62" r="12" fill="#eac892" opacity=".18"/>
+          <circle cx="149" cy="62" r="4" fill="#ffe6bc"/>
+          <text x="30" y="85" fill="#f4f1eb" font-family="Georgia,serif" font-size="19">Burlington</text>
+          <text x="30" y="113" fill="#eac892" font-family="monospace" font-size="11" letter-spacing="2">VERMONT</text>
+        </svg>
+        <span>Explore Burlington →</span>
+      </a>
+      <div>
+        <span class="eyebrow">From the front desk</span>
+        <h2>“Houston, we have a problem.”</h2>
+        <p>My first question is usually, “Can you show me?”</p>
+        <p>At the gym, a simple question like “Has this member signed their waiver?” can mean checking more than one place while someone waits at the counter. That’s where I got the idea for Gym Operations Lab.</p>
+        <p>I’m using sample member and waiver records to explore how software could make that answer easier to find.</p>
+        <div class="bio-links"><a href="projects/gym-operations.html">Gym Operations Lab <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+    <section class="portrait family container">
+      <div>
+        <span class="eyebrow">Family</span>
+        <h2>My mom and I</h2>
+        <p>A lot of my time outside of work is spent supporting my mom as she lives with terminal cancer.</p>
+        <p>She is both my inspiration and motivation to work as hard as I can to make a life for myself.  I hope to be able to make her proud by expanding my career past academia.  </p>
+          <p>That’s us out looking at the holiday lights. I love this photo because we got to spend an evening together doing something simple. Those are the moments I want to remember.</p>
+      </div>
+      <figure>
+        <img src="assets/images/winter-lights.webp" alt="My mom and I smile on a path lined with holiday lights" width="1536" height="2048" loading="lazy">
+      </figure>
+    </section>
+</main>
 
 
-            <div class="detail-section">
+    <footer class="signature">
+  <div class="signature-row">
+    <a class="monogram" href="index.html">T.W.H<span>.</span></a>
+    <small>Designed &amp; built by Tristin W. Houston · 2026</small>
+    <div class="networks">
+      <a href="mailto:houstontristin@gmail.com" aria-label="Email Tristin" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5L12 13L22 5V20M2 5H5L12 10.5L19 5H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+      <a href="https://github.com/houstontristin-oss" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1A11 11 0 0 0 8.5 22.4V20c-3 .7-3.5-1.3-3.5-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3 .9.1-.7.4-1.2.8-1.5-2.5-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1a11 11 0 0 1 6.8 0c2.1-1.3 3-1 3-1 .6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.5 5.1-5 5.4.5.4.8 1.1.8 2.2v3.2A11 11 0 0 0 12 1Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/tristinhoustonsoftware/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.3"/><path d="M2.5 9h4v13h-4zM9 9h4v1.8c1-1.5 2.5-2.2 4.4-2.2 3.5 0 4.6 2.3 4.6 6V22h-4v-7c0-2-.6-2.8-2.2-2.8S13 13.3 13 15v7H9Z"/></svg></a>
+    </div>
+    <a href="#top">Back to the top ↑</a>
+  </div>
+</footer>
 
-                <span class="eyebrow">03 / LOOKING AHEAD</span>
-
-                <h2>
-                    Always learning.
-                    <span>Ready to contribute.</span>
-                </h2>
-
-                <p>
-                    As I transition from university into my professional
-                    career, I'm looking for opportunities to apply what
-                    I've learned, develop new skills, and contribute to
-                    meaningful work. I'm resourceful, open to new challenges,
-                    and take pride in following through on what I start.
-                </p>
-
-            </div>
-
-
-            <div class="detail-section">
-
-                <span class="eyebrow">EXPLORE MY WORK</span>
-
-                <h2>
-                    See what I've been
-                    <span>working on.</span>
-                </h2>
-
-                <div class="hero-actions">
-                    <a href="projects.html" class="button button-primary">
-                        Explore My Projects <span>↗</span>
-                    </a>
-
-                    <a href="resume.html" class="button button-secondary">
-                        View My Resume <span>↗</span>
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-
-            <a href="index.html" class="logo">T.W.H<span>.</span></a>
-
-            <p>Designed & built by Tristin · 2026</p>
-
-            <div class="footer-socials">
-                <a href="https://github.com/houstontristin-oss"
-                   target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
-                <a href="https://www.linkedin.com/in/tristinhoustonsoftware/"
-                   target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-
-                <a href="mailto:houstontristin@gmail.com">Email ↗</a>
-            </div>
-
-            <a href="index.html">Back Home ↑</a>
-
-        </div>
-    </footer>
-
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>
