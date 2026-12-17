@@ -252,3 +252,34 @@ main .bench .readout {color:var(--amber);font:14px/1.6 monospace;margin:22px 0 0
 }
 .operands {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
 .operands output {font:14px monospace}
+
+/* Keyboard navigation and small touch screens */
+body .skip {position:fixed;z-index:100;top:-150px;left:12px;padding:12px;background:#17191d;color:#ffe2a3}
+body .skip:focus {top:12px}
+body :is(a,button,input,textarea,select,summary):focus-visible {
+    outline:3px solid #ffdf99;
+    outline-offset:4px;
+}
+main, .bench-grid > *, .form-field, .navbar > ul {min-width:0}
+main :is(h1,h2,h3,p,a,code,.readout),.bench {overflow-wrap:anywhere}
+.evidence img[width] {height:auto}
+.bench input[type=range] {min-height:44px;margin-inline:0}
+.bench :is(input,select), #contact-form :is(input,textarea) {min-width:0;max-width:100%;font-size:16px}
+@media(max-width:860px) {
+    .navbar {flex-wrap:wrap}
+    .navbar .menu-toggle {min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .navbar:not(.enhanced) .menu-toggle {display:none}
+    .navbar:not(.enhanced) .nav-links {display:flex}
+    .navbar .nav-links {position:static;flex-basis:100%;padding:4px 0 14px;gap:0;border:none}
+    .navbar .nav-links a {display:inline-flex;align-items:center;min-height:44px}
+    .navbar .nav-links a::after {bottom:6px}
+    .bench-grid {grid-template-columns:minmax(0,1fr);gap:16px}
+    .bench .record {flex-wrap:wrap;gap:6px}
+    .actions button,.bio-links a,.links a {display:inline-flex;align-items:center;min-height:44px;gap:5px}
+}
+@media(max-width:540px) {
+    .navbar .logo {font-size:clamp(16px,5.5vw,21px)}
+    .database-visual {padding:8px}
+    .stage-line {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bench .market {font-size:14px}
+}

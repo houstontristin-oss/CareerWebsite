@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Coders of Catan — a collaborative Python board game project.">
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/projects/coders-of-catan.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Coders of Catan | Tristin W. Houston">
+    <meta property="og:description" content="Coders of Catan — a collaborative Python board game project.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/projects/coders-of-catan.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Coders of Catan | Tristin W. Houston</title>
     <link rel="icon" href="../assets/images/crescent.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/styles.css">
@@ -12,9 +23,10 @@
 <link rel="stylesheet" href="../assets/css/finish.css">
 </head>
 <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
 <header class="site-header">
-    <nav class="navbar container">
+    <nav aria-label="Main" class="navbar container">
         <a href="../index.html" class="logo"><img width="26" height="26" src="../assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
         <button class="menu-toggle" aria-label="Toggle navigation"
@@ -26,13 +38,13 @@
             <li><a href="../index.html">Home</a></li>
             <li><a href="../about.html">About</a></li>
             <li><a href="../projects.html" class="active">Projects</a></li>
-            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
             <li><a href="../index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
     </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
     <section class="detail-hero container">
         <a href="../projects.html" class="back-link">← Back to Projects</a>
@@ -55,7 +67,7 @@
         </div>
         <div class="project-repo-action">
             <a href="https://github.com/houstontristin-oss/CodersOfCatan" class="button button-primary"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                 View Source Code on GitHub <span class="forward" aria-hidden="true">→</span>
             </a>
         </div>
@@ -63,8 +75,8 @@
 
 
         <div class="catan-feature-art">
-            <img
-                src="../assets/Coders-of-Catan.png"
+            <img decoding="async" width="1600" height="854"
+                src="../assets/images/title-1600.webp" srcset="../assets/images/title-720.webp 720w, ../assets/images/title-1600.webp 1600w" sizes="(max-width:1100px) 92vw, 1100px"
                 alt="Coders of Catan project artwork"
                 class="catan-cover"
             >
@@ -81,8 +93,8 @@
             </div>
 
             <div class="catan-board-image">
-                <img
-                    src="../assets/Catan-Board.jpg"
+                <img decoding="async" loading="lazy" width="1600" height="854"
+                    src="../assets/images/board-1600.webp" srcset="../assets/images/board-720.webp 720w, ../assets/images/board-1600.webp 1600w" sizes="(max-width:1100px) 92vw, 1100px"
                     alt="Coders of Catan hexagonal game board"
                 >
             </div>
@@ -250,5 +262,6 @@
   </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

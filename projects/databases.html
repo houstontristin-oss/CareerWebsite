@@ -6,6 +6,17 @@
 
     <meta name="description" content="Database systems projects by Tristin W. Houston, featuring relational database design, SQLite, Python, and data analysis.">
 
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/projects/databases.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Database Systems | Tristin W. Houston">
+    <meta property="og:description" content="Database systems projects by Tristin W. Houston, featuring relational database design, SQLite, Python, and data analysis.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/projects/databases.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Database Systems | Tristin W. Houston</title>
     <link rel="icon" href="../assets/images/crescent.svg" type="image/svg+xml">
 
@@ -15,9 +26,10 @@
 </head>
 
 <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
 <header class="site-header">
-    <nav class="navbar container">
+    <nav aria-label="Main" class="navbar container">
 
         <a href="../index.html" class="logo"><img width="26" height="26" src="../assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
@@ -30,14 +42,14 @@
             <li><a href="../index.html">Home</a></li>
             <li><a href="../about.html">About</a></li>
             <li><a href="../projects.html" class="active">Projects</a></li>
-            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
             <li><a href="../index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
 
     </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
     <section class="detail-hero container">
 
@@ -65,14 +77,14 @@
         <div class="project-repo-action">
             <a href="https://github.com/houstontristin-oss/Databases_Datastructures"
                class="button button-primary"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                 View Source Code on GitHub <span class="forward" aria-hidden="true">→</span>
             </a>
         </div>
 
         <div class="database-feature-image">
-            <img
-                src="../assets/images/databases/gym-er-diagram.png"
+            <img decoding="async" width="1718" height="1084"
+                src="../assets/images/schema-1718.webp" srcset="../assets/images/schema-820.webp 820w, ../assets/images/schema-1718.webp 1718w" sizes="(max-width:1100px) 92vw, 1100px"
                 alt="Entity relationship diagram for the Gym Database project"
             >
             <span class="database-image-caption">GYM DATABASE / RELATIONAL SCHEMA</span>
@@ -161,8 +173,8 @@
             </p>
 
             <div class="database-visual">
-                <img
-                    src="../assets/images/databases/popular-classes.png"
+                <img decoding="async" loading="lazy" width="900" height="467"
+                    src="../assets/images/classes-900.webp" srcset="../assets/images/classes-900.webp 900w" sizes="(max-width:1100px) 92vw, 1100px"
                     alt="Bar chart comparing attendance across gym classes"
                 >
                 <div class="database-visual-caption">
@@ -175,8 +187,8 @@
             </div>
 
             <div class="database-visual">
-                <img
-                    src="../assets/images/databases/attendance-trend.png"
+                <img decoding="async" loading="lazy" width="900" height="449"
+                    src="../assets/images/attendance-900.webp" srcset="../assets/images/attendance-900.webp 900w" sizes="(max-width:1100px) 92vw, 1100px"
                     alt="Line chart showing gym attendance over time"
                 >
                 <div class="database-visual-caption">
@@ -208,7 +220,7 @@
 
     <a href="https://github.com/houstontristin-oss/Databases_Datastructures/tree/main/Project%201"
        class="database-course-card"
-       target="_blank" rel="noopener noreferrer">
+       target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
 
         <span>01 / RELATIONAL DATABASE DESIGN</span>
         <h3>Pokémon Database →</h3>
@@ -223,7 +235,7 @@
 
     <a href="https://github.com/houstontristin-oss/Databases_Datastructures/tree/main/Labs%3AAssignments"
        class="database-course-card"
-       target="_blank" rel="noopener noreferrer">
+       target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
 
         <span>02 / SQL & DATA ANALYSIS</span>
         <h3>SQLite and Pandas →</h3>
@@ -241,7 +253,7 @@
             <a
                 href="https://github.com/houstontristin-oss/Databases_Datastructures"
                 class="text-link"
-                target="_blank"
+                target="_blank" aria-describedby="new-tab"
                 rel="noopener noreferrer"
             >
                 Explore the coursework repository <span class="forward" aria-hidden="true">→</span>
@@ -340,5 +352,6 @@
   </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

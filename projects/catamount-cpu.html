@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A four-person team project simulating a custom 16-bit processor in Python, including an assembler, arithmetic logic unit, register management, and instruction execution.">
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/projects/catamount-cpu.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Catamount CPU | Tristin W. Houston">
+    <meta property="og:description" content="A four-person team project simulating a custom 16-bit processor in Python, including an assembler, arithmetic logic unit, register management, and instruction execution.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/projects/catamount-cpu.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Catamount CPU | Tristin W. Houston</title>
     <link rel="icon" href="../assets/images/crescent.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/styles.css">
@@ -12,9 +23,10 @@
 <script defer src="../assets/js/showcase.js"></script>
 </head>
 <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
 <header class="site-header">
-    <nav class="navbar container">
+    <nav aria-label="Main" class="navbar container">
         <a href="../index.html" class="logo"><img width="26" height="26" src="../assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
         <button class="menu-toggle" aria-label="Toggle navigation"
@@ -26,13 +38,13 @@
             <li><a href="../index.html">Home</a></li>
             <li><a href="../about.html">About</a></li>
             <li><a href="../projects.html" class="active">Projects</a></li>
-            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+            <li><a href="../assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
             <li><a href="../index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
     </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
     <section class="detail-hero container featured">
         <a href="../projects.html" class="back-link">← Back to Projects</a>
@@ -67,9 +79,9 @@
         <p class="bench-note">Choose two numbers with the sliders. Each row shows a 16-bit value, with gold squares for ones. After the final write, memory address 8 holds the same value as R3.</p>
 
         <details class="evidence"><summary>View the project diagram</summary><div class="catan-feature-art">
-            <img loading="lazy" src="../assets/images/catamount-cpu.svg" alt="Illustrated fetch, decode and execute cycle of a 16-bit processor" class="catan-cover">
+            <img decoding="async" width="1200" height="1000" loading="lazy" src="../assets/images/catamount-cpu.svg" alt="Illustrated fetch, decode and execute cycle of a 16-bit processor" class="catan-cover">
         </div></details>
-        <a class="text-link" href="https://github.com/houstontristin-oss/CatamountProcessingUnit" target="_blank" rel="noopener noreferrer">View source on GitHub <span class="forward" aria-hidden="true">→</span></a>
+        <a class="text-link" href="https://github.com/houstontristin-oss/CatamountProcessingUnit" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View source on GitHub <span class="forward" aria-hidden="true">→</span></a>
     </section>
 
     <section class="next-project">
@@ -95,5 +107,6 @@
   </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

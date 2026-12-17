@@ -7,6 +7,17 @@
 
     <meta name="description" content="Learn more about Tristin W. Houston, his technical background, and approach to problem-solving.">
 
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="About Me | Tristin W. Houston">
+    <meta property="og:description" content="Learn more about Tristin W. Houston, his technical background, and approach to problem-solving.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/about.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
     <title>About Me | Tristin W. Houston</title>
     <link rel="icon" href="assets/images/crescent.svg" type="image/svg+xml">
 
@@ -16,9 +27,10 @@
 </head>
 
 <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
     <header class="site-header">
-        <nav class="navbar container">
+        <nav aria-label="Main" class="navbar container">
             <a href="index.html" class="logo"><img width="26" height="26" src="assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
             <button class="menu-toggle" aria-label="Toggle navigation"
@@ -29,15 +41,15 @@
 
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="about.html" aria-current="page" class="active">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+                <li><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
                 <li><a href="index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="bio">
+    <main id="main-content" tabindex="-1" class="bio">
     <section class="portrait container">
       <div>
         <span class="eyebrow">About me</span>
@@ -47,7 +59,7 @@
         <p>Outside of work, I’m usually lifting, going for a run or playing Dungeons &amp; Dragons with friends. I also love exploring Japanese culture. That’s me taking a walk through the back streets of Kusatsu Onsen in Gunma, Japan.</p>
       </div>
       <figure>
-        <img class="kusatsu" src="assets/images/kusatsu.webp" alt="Me in a green and cream yukata on a lantern-lit street in Kusatsu Onsen" width="1189" height="1323">
+        <img decoding="async" class="kusatsu" src="assets/images/kusatsu.webp" alt="Me in a green and cream yukata on a lantern-lit street in Kusatsu Onsen" width="1189" height="1323">
       </figure>
     </section>
     <section class="roots container">
@@ -79,7 +91,7 @@
         <p>My first question is usually, “Can you show me?”</p>
         <p>At the gym, a simple question like “Has this member signed their waiver?” can mean checking more than one place while someone waits at the counter. That’s where I got the idea for Gym Operations Lab.</p>
         <p>I’m using sample member and waiver records to explore how software could make that answer easier to find.</p>
-        <div class="bio-links"><a href="projects/gym-operations.html">Gym Operations Lab <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a></div>
+        <div class="bio-links"><a href="projects/gym-operations.html">Gym Operations Lab <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a></div>
       </div>
     </section>
     <section class="portrait family container">
@@ -110,5 +122,6 @@
   </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

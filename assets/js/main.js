@@ -10,21 +10,27 @@ const API_BASE_URL = isLocal
     : "https://careerwebsite-ym7a.onrender.com";
 
 if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
+    const nav = menuToggle.closest("nav");
+    nav.classList.add("enhanced");
+    function setOpen(open) {
+        navLinks.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+    }
+    menuToggle.addEventListener("click", () => setOpen(!navLinks.classList.contains("open")));
+    navLinks.addEventListener("click", event => {
+        if (event.target.closest("a")) setOpen(false);
     });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
+    nav.addEventListener("keydown", event => {
+        if (event.key === "Escape" && navLinks.classList.contains("open")) {
+            setOpen(false);
+            menuToggle.focus();
+        }
     });
+    document.addEventListener("focusin", event => {
+        if (!nav.contains(event.target)) setOpen(false);
+    });
+    matchMedia("(max-width: 860px)").addEventListener("change", () => setOpen(false));
 }
-
-
 
 /* CONTACT FORM */
 
@@ -83,6 +89,7 @@ function contactPayload(formData) {
 if (contactForm) {
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (contactSubmit.disabled) return;
 
         contactStatus.textContent = "";
         contactStatus.className = "contact-status";
@@ -94,6 +101,8 @@ if (contactForm) {
         contactSubmit.disabled = true;
         contactSubmit.textContent = "Sending...";
 
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 45000);
         try {
             const formData = new FormData(contactForm);
 
@@ -101,6 +110,7 @@ if (contactForm) {
                 `${API_BASE_URL}/api/contact`,
                 {
                     method: "POST",
+                    signal: controller.signal,
                     headers: {
                         "Content-Type": "application/json"
                     },
@@ -132,10 +142,12 @@ if (contactForm) {
             console.error("Contact form error:", error);
 
             contactStatus.textContent =
+                error.name === "AbortError" ? "Delivery could not be confirmed. Please email me directly." :
                 "Something went wrong. Please try again or email me directly.";
             contactStatus.classList.add("error");
 
         } finally {
+            clearTimeout(timeout);
             contactSubmit.disabled = false;
             contactSubmit.innerHTML = 'Send Message <span class="forward" aria-hidden="true">→</span>';
         }
@@ -222,25 +234,3 @@ if (carousel) {
     showSlide(0);
     startAutoplay();
 }
-
-
-/* BACKEND CONNECTION — HEALTH CHECK */
-
-async function checkBackend() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/api/health`);
-
-        if (!response.ok) {
-            throw new Error("Backend returned an error.");
-        }
-
-        const data = await response.json();
-
-        console.log("Backend connection successful:", data);
-
-    } catch (error) {
-        console.error("Could not connect to backend:", error);
-    }
-}
-
-checkBackend();

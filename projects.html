@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore Tristin's software development and creative technology projects.">
+    <link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Projects | Tristin W. Houston">
+    <meta property="og:description" content="Explore Tristin's software development and creative technology projects.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/projects.html">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Projects | Tristin W. Houston</title>
     <link rel="icon" href="assets/images/crescent.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -12,9 +23,10 @@
 <link rel="stylesheet" href="assets/css/finish.css">
 </head>
 <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
 
 <header class="site-header">
-    <nav class="navbar container">
+    <nav aria-label="Main" class="navbar container">
         <a href="index.html" class="logo"><img width="26" height="26" src="assets/images/crescent.svg" alt="">Tristin W. Houston</a>
 
         <button class="menu-toggle" aria-label="Toggle navigation"
@@ -25,14 +37,14 @@
         <ul class="nav-links" id="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="projects.html" class="active">Projects</a></li>
-            <li><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+            <li><a href="projects.html" aria-current="page" class="active">Projects</a></li>
+            <li><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">Résumé</a></li>
             <li><a href="index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
     </nav>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
     <section class="page-hero container">
         <span class="eyebrow">SELECTED WORK / 2026</span>
@@ -46,51 +58,51 @@
 
         <article class="project-card">
             <a href="projects/social-media-lite.html" class="project-image">
-                <img src="assets/images/thumbnails/social-media-lite.webp" alt="Illustration of SocialMediaLite REST API, authentication, profiles, posts and SQLite database">
+                <img decoding="async" width="1200" height="1000" src="assets/images/thumbnails/social-media-lite.webp" alt="Illustration of SocialMediaLite REST API, authentication, profiles, posts and SQLite database">
                 <span class="project-number">01 / BACKEND ENGINEERING</span><span class="project-image-arrow">→</span>
             </a>
             <div class="project-info"><div><h2>SocialMediaLite</h2><p>A social network API that lets people publish posts, follow accounts and read a personalized feed.</p></div>
                 <div class="project-tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Alembic</span><span>Pytest</span></div>
-                <div class="project-actions"><a href="projects/social-media-lite.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/SocialMediaLite" class="text-link" target="_blank" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
+                <div class="project-actions"><a href="projects/social-media-lite.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/SocialMediaLite" class="text-link" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
             </div>
         </article>
 
         <article class="project-card">
             <a href="projects/career-website.html" class="project-image">
-                <img src="assets/images/thumbnails/portfolio.webp" alt="Illustration of the portfolio frontend, Express API and message delivery">
+                <img decoding="async" width="1200" height="1000" src="assets/images/thumbnails/portfolio.webp" alt="Illustration of the portfolio frontend, Express API and message delivery">
                 <span class="project-number">02 / FULL-STACK DEVELOPMENT</span><span class="project-image-arrow">→</span>
             </a>
             <div class="project-info"><div><h2>Full-Stack Portfolio</h2><p>This site pairs a static frontend on GitHub Pages with an Express API on Render.</p></div>
                 <div class="project-tags"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>REST API</span><span>GitHub Actions</span></div>
-                <div class="project-actions"><a href="projects/career-website.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/CareerWebsite" class="text-link" target="_blank" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
+                <div class="project-actions"><a href="projects/career-website.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/CareerWebsite" class="text-link" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
             </div>
         </article>
 
         <article class="project-card">
             <a href="projects/dataset-privacy.html" class="project-image diagram">
-                <img src="assets/images/thumbnails/differential-privacy.webp" alt="Experimental privacy budget composition graph">
+                <img decoding="async" loading="lazy" width="1200" height="1000" src="assets/images/thumbnails/differential-privacy.webp" alt="Experimental privacy budget composition graph">
                 <span class="project-number">03 / DATA PRIVACY &amp; ANALYTICS</span><span class="project-image-arrow">→</span>
             </a>
             <div class="project-info"><div><h2>Differential Privacy</h2><p>A collaborative experimental study of privacy-preserving statistical queries and machine learning using the COMPAS dataset.</p></div>
                 <div class="project-tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Jupyter</span></div>
-                <div class="project-actions"><a href="projects/dataset-privacy.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/DatasetPrivacy" class="text-link" target="_blank" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
+                <div class="project-actions"><a href="projects/dataset-privacy.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/DatasetPrivacy" class="text-link" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
             </div>
         </article>
 
         <article class="project-card">
             <a href="projects/gym-operations.html" class="project-image diagram">
-                <img src="assets/images/thumbnails/gym-operations.webp" alt="Gym Operations Lab discovery roadmap">
+                <img decoding="async" loading="lazy" width="1200" height="1000" src="assets/images/thumbnails/gym-operations.webp" alt="Gym Operations Lab discovery roadmap">
                 <span class="project-number">04 / PRODUCT DISCOVERY · IN PROGRESS</span><span class="project-image-arrow">→</span>
             </a>
             <div class="project-info"><div><h2>Gym Operations Lab</h2><p>A front-desk project exploring how staff could check membership and waiver records together.</p></div>
                 <div class="project-tags"><span>Python</span><span>Pytest</span><span>Ruff</span><span>GitHub Actions</span></div>
-                <div class="project-actions"><a href="projects/gym-operations.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/GymOperations" class="text-link" target="_blank" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
+                <div class="project-actions"><a href="projects/gym-operations.html" class="text-link">Explore Project <span class="forward" aria-hidden="true">→</span></a><a href="https://github.com/houstontristin-oss/GymOperations" class="text-link" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">View Source <span class="forward" aria-hidden="true">→</span></a></div>
             </div>
         </article>
 
         <article class="project-card">
             <a href="projects/database-query-tool.html" class="project-image diagram">
-                <img src="assets/images/thumbnails/database-query.webp" alt="Illustrated SQL-like expression parsing and Firestore query workflow">
+                <img decoding="async" loading="lazy" width="1200" height="1000" src="assets/images/thumbnails/database-query.webp" alt="Illustrated SQL-like expression parsing and Firestore query workflow">
                 <span class="project-number">05 / CLOUD DATABASES &amp; PARSING</span>
                 <span class="project-image-arrow">→</span>
             </a>
@@ -113,7 +125,7 @@
                         Explore Project <span class="forward" aria-hidden="true">→</span>
                     </a>
                     <a href="https://github.com/houstontristin-oss/DatabaseQueryTool" class="text-link"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                         View Source <span class="forward" aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -122,7 +134,7 @@
 
         <article class="project-card">
             <a href="projects/databases.html" class="project-image diagram">
-                <img src="assets/images/thumbnails/database-systems.webp"
+                <img decoding="async" loading="lazy" width="1200" height="1000" src="assets/images/thumbnails/database-systems.webp"
                      alt="Entity relationship diagram for a relational gym database">
                 <span class="project-number">06 / DATABASE SYSTEMS</span>
                 <span class="project-image-arrow">→</span>
@@ -150,7 +162,7 @@
                         Explore Project <span class="forward" aria-hidden="true">→</span>
                     </a>
                     <a href="https://github.com/houstontristin-oss/Databases_Datastructures"
-                       class="text-link" target="_blank" rel="noopener noreferrer">
+                       class="text-link" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                         View Source <span class="forward" aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -159,7 +171,7 @@
 
         <article class="project-card">
             <a href="projects/catamount-cpu.html" class="project-image diagram">
-                <img src="assets/images/thumbnails/catamount-cpu.webp" alt="Illustrated fetch, decode and execute cycle of a 16-bit processor">
+                <img decoding="async" loading="lazy" width="1200" height="1000" src="assets/images/thumbnails/catamount-cpu.webp" alt="Illustrated fetch, decode and execute cycle of a 16-bit processor">
                 <span class="project-number">07 / COMPUTER ARCHITECTURE</span>
                 <span class="project-image-arrow">→</span>
             </a>
@@ -182,7 +194,7 @@
                         Explore Project <span class="forward" aria-hidden="true">→</span>
                     </a>
                     <a href="https://github.com/houstontristin-oss/CatamountProcessingUnit" class="text-link"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                         View Source <span class="forward" aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -191,7 +203,7 @@
 
         <article class="project-card">
             <a href="projects/coders-of-catan.html" class="project-image">
-                <img src="assets/Coders-of-Catan.png" alt="Coders of Catan project artwork">
+                <img decoding="async" loading="lazy" width="1600" height="854" src="assets/images/title-1600.webp" srcset="assets/images/title-720.webp 720w, assets/images/title-1600.webp 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Coders of Catan project artwork">
                 <span class="project-number">08 / SOFTWARE DEVELOPMENT</span>
                 <span class="project-image-arrow">→</span>
             </a>
@@ -217,7 +229,7 @@
                         Explore Project <span class="forward" aria-hidden="true">→</span>
                     </a>
                     <a href="https://github.com/houstontristin-oss/CodersOfCatan" class="text-link"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                         View Source <span class="forward" aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -226,7 +238,7 @@
 
         <article class="project-card">
             <a href="projects/dracclivity.html" class="project-image">
-                <img src="assets/images/dracclivity/cover.png"
+                <img decoding="async" loading="lazy" width="256" height="256" src="assets/images/dracclivity/cover.png"
                      alt="Dracclivity game artwork">
                 <span class="project-number">09 / GAME DEVELOPMENT</span>
                 <span class="project-image-arrow">→</span>
@@ -253,7 +265,7 @@
                         Explore Project <span class="forward" aria-hidden="true">→</span>
                     </a>
                     <a href="https://github.com/houstontristin-oss/Dracclivity" class="text-link"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank" aria-describedby="new-tab" rel="noopener noreferrer">
                         View Source <span class="forward" aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -277,5 +289,6 @@
   </div>
 </footer>
 
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

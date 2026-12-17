@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tristin W. Houston</title>
+<link rel="canonical" href="https://houstontristin-oss.github.io/CareerWebsite/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tristin W. Houston">
+    <meta property="og:title" content="Tristin W. Houston">
+    <meta property="og:description" content="Software projects by Tristin W. Houston in Vermont, from backend services to pixel art games.">
+    <meta property="og:url" content="https://houstontristin-oss.github.io/CareerWebsite/">
+    <meta property="og:image" content="https://houstontristin-oss.github.io/CareerWebsite/assets/images/portfolio-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tristin W. Houston, software developer in Burlington, Vermont. A dragon flying over a moonlit forest.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Tristin W. Houston</title>
     <link rel="icon" href="assets/images/crescent.svg" type="image/svg+xml">
 <meta name="description" content="Software projects by Tristin W. Houston in Vermont, from backend services to pixel art games.">
 <link rel="stylesheet" href="assets/css/night.css">
@@ -12,7 +23,7 @@
 <link rel="stylesheet" href="assets/css/finish.css">
 </head>
 <body id="top">
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#main-content">Skip to content</a>
 <header>
   <canvas aria-hidden="true"></canvas>
   <canvas id="flight" aria-hidden="true"></canvas>
@@ -20,7 +31,7 @@
 <nav class="home-nav" aria-label="Main">
   <a href="about.html">About</a>
   <a href="projects.html">Projects</a>
-  <a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé</a>
+  <a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener" aria-label="Résumé (PDF)">Résumé</a>
   <a href="#contact">Contact</a>
 </nav>
 <div class="spread">
@@ -32,7 +43,7 @@
   <a href="https://www.linkedin.com/in/tristinhoustonsoftware/">LinkedIn ↗</a>
   <a href="mailto:houstontristin@gmail.com">Email ↗</a></div>
 </aside>
-<main>
+<main id="main-content" tabindex="-1">
 <section id="about">
   <h2>About</h2>
   <p>I value simplicity and functionality in the software I build. I strive to break down complex problems into manageable pieces to write clean, maintainable code that others can easily understand and build upon.</p>
@@ -96,7 +107,7 @@
 <section id="resume">
   <h2>Résumé</h2>
   <p>My background in software development, team projects and member services.</p>
-  <div class="links"><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" download="Tristin-Houston-Resume.pdf">Download PDF ↓</a></div>
+  <div class="links"><a href="assets/Tristin-Resume.pdf" target="_blank" aria-describedby="new-tab" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" download="Tristin-Houston-Resume.pdf">Download PDF ↓</a></div>
 </section>
 <section id="contact">
   <h2>Contact</h2>
@@ -136,12 +147,12 @@
 
                     <div class="form-field form-field-full">
                         <label for="contact-message">Message</label>
-                        <textarea id="contact-message" name="message"
+                        <textarea id="contact-message" aria-describedby="character-count" name="message"
                                   rows="5" maxlength="500"
                                   placeholder="Write your message..."
                                   required></textarea>
 
-                        <div class="character-count" aria-live="polite">
+                        <div class="character-count" id="character-count">
                             <span id="message-count">0</span> / 500
                         </div>
                     </div>
@@ -150,7 +161,7 @@
                 <!-- Spam protection -->
                 <input type="text" name="_gotcha"
                        tabindex="-1" autocomplete="off"
-                       class="form-honeypot">
+                       class="form-honeypot" aria-hidden="true">
 
                 <button type="submit" class="button button-primary"
                         id="contact-submit">
@@ -178,5 +189,6 @@
     <a href="#top">Back to the top ↑</a>
   </div>
 </footer>
+<span hidden id="new-tab">Opens in a new tab</span>
 </body>
 </html>

@@ -288,6 +288,11 @@
   }
 
   function tick(now) {
+    // Let the sky idle at about 30 fps and respond at up to 60 fps.
+    if (now - last < (target ? 1000/60 : 1000/30) - 1) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     const dt = Math.min((now-last)/1000,.05);
     last = now;
     // Keep fast pointer motion stable even on slower displays.
