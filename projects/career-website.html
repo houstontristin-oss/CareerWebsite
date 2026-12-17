@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script src="../assets/js/main.js" defer></script>
 <link rel="stylesheet" href="../assets/css/finish.css">
+<script defer src="../assets/js/showcase.js"></script>
 </head>
 <body id="top">
 
@@ -26,35 +27,39 @@
             <li><a href="../about.html">About</a></li>
             <li><a href="../projects.html" class="active">Projects</a></li>
             <li><a href="../assets/Tristin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
-            <li><a href="../index.html#contact" class="nav-contact">Let's Talk →</a></li>
+            <li><a href="../index.html#contact" class="nav-contact">Let's Talk <span class="forward" aria-hidden="true">→</span></a></li>
         </ul>
     </nav>
 </header>
 
 <main>
 
-    <section class="detail-hero container">
+    <section class="detail-hero container featured">
         <a href="../projects.html" class="back-link">← Back to Projects</a>
         <span class="eyebrow">02 / FULL-STACK DEVELOPMENT</span>
         <h1>Full-Stack Portfolio<span>.</span></h1>
-        <p class="detail-lead">A responsive portfolio with a separately deployed Express backend, validated contact requests, automated integration tests, and request tracing.</p>
+        <p class="detail-lead">This site pairs a static frontend on GitHub Pages with an Express API on Render.</p>
+        <p class="my-role"><strong>My role</strong> I built the responsive pages, contact form and API, then added request tracing, rate limiting and integration tests.</p>
         <div class="detail-tags"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>REST API</span><span>GitHub Actions</span></div>
-        <div class="project-repo-action"><a href="https://github.com/houstontristin-oss/CareerWebsite" class="button button-primary" target="_blank" rel="noopener noreferrer">View Source Code on GitHub <span>→</span></a></div>
-        <div class="catan-feature-art"><img src="../assets/images/career-website.svg" alt="Full-Stack Portfolio conceptual engineering workflow" class="catan-cover"></div>
-        <p class="image-caption">CONCEPTUAL PROJECT ILLUSTRATION</p>
-    </section>
+        <section class="bench" data-demo="portfolio" aria-labelledby="preview-name" hidden>
+          <span class="eyebrow">Live form code · simulated API response · no email sent</span>
+          <h2 id="preview-name">Trace a contact request</h2>
+          <div class="stage-line" id="stages"><span>Form</span><span>JSON</span><span>API</span><span>Delivery</span></div>
+<div class="bench-grid"><div><label for="scenario">Test case</label><select id="scenario"><option value="ok">Valid message</option><option value="invalid">Missing email</option><option value="limit">Too many requests</option></select>
+<p id="outcome"></p></div><div><code>POST /api/contact</code><pre id="payload"></pre></div></div>
+          <p class="readout" role="status"></p>
+        </section>
+        <p class="bench-note">The preview uses the same JavaScript that prepares the homepage request. A missing email stops the form before submission. A rate limit stops delivery at the server.</p>
 
-    <section class="detail-content container">
-<div class="detail-section"><span class="eyebrow">01 / OVERVIEW</span><h2>A portfolio with a real backend<span>.</span></h2><p>The static frontend is hosted on GitHub Pages and communicates with a Node.js and Express API hosted on Render.</p></div>
-<div class="detail-section"><span class="eyebrow">02 / API ENGINEERING</span><h2>Reliable contact delivery<span>.</span></h2><p>The API provides a health endpoint and validates contact submissions before forwarding them to Formspree. CORS restrictions, request size limits, rate limiting and request identifiers support reliability and troubleshooting.</p></div>
-<div class="detail-section"><span class="eyebrow">03 / QUALITY AND DEPLOYMENT</span><h2>Tested and deployed<span>.</span></h2><p>Node’s built-in test runner verifies HTTP responses, simulated email delivery, validation, CORS and error handling. GitHub Actions supports continuous integration. The frontend and backend can be developed separately.</p></div>
+        <details class="evidence"><summary>View the project diagram</summary><div class="catan-feature-art"><img loading="lazy" src="../assets/images/career-website.svg" alt="Full-Stack Portfolio conceptual engineering workflow" class="catan-cover"></div></details>
+        <a class="text-link" href="https://github.com/houstontristin-oss/CareerWebsite" target="_blank" rel="noopener noreferrer">View source on GitHub <span class="forward" aria-hidden="true">→</span></a>
     </section>
 
     <section class="next-project">
         <div class="container">
             <span class="eyebrow">KEEP EXPLORING</span>
             <h2>Back to the collection<span>.</span></h2>
-            <a href="../projects.html" class="button button-primary">All Projects →</a>
+            <a href="../projects.html" class="button button-primary">All Projects <span class="forward" aria-hidden="true">→</span></a>
         </div>
     </section>
 

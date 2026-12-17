@@ -46,12 +46,12 @@ if (contactToggle && contactContainer) {
         contactContainer.hidden = isExpanded;
 
         contactToggle.innerHTML = isExpanded
-            ? 'Get In Touch <span>→</span>'
+            ? 'Get In Touch <span class="forward" aria-hidden="true">→</span>'
             : 'Close Form <span>×</span>';
 
         if (!isExpanded) {
             contactContainer.scrollIntoView({
-                behavior: "smooth",
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
                 block: "nearest"
             });
 
@@ -67,6 +67,17 @@ if (contactMessage && messageCount) {
     });
 }
 
+
+// Shared with the local request preview on the portfolio project page.
+function contactPayload(formData) {
+    return {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        subject: formData.get("subject"),
+        message: formData.get("message"),
+        _gotcha: formData.get("_gotcha")
+    };
+}
 
 // Submit the form through our Express backend
 if (contactForm) {
@@ -93,13 +104,7 @@ if (contactForm) {
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({
-                        name: formData.get("name"),
-                        email: formData.get("email"),
-                        subject: formData.get("subject"),
-                        message: formData.get("message"),
-                        _gotcha: formData.get("_gotcha")
-                    })
+                    body: JSON.stringify(contactPayload(formData))
                 }
             );
 
@@ -115,10 +120,9 @@ if (contactForm) {
                 throw new Error("Message could not be sent.");
             }
 
-const data = await response.json();
+            const data = await response.json();
 
-            contactStatus.textContent =
-                data.message || "Your message has been sent!";
+            contactStatus.textContent = "✓ " + (data.message || "Your message has been sent!");
             contactStatus.classList.add("success");
 
             contactForm.reset();
@@ -133,7 +137,7 @@ const data = await response.json();
 
         } finally {
             contactSubmit.disabled = false;
-            contactSubmit.innerHTML = 'Send Message <span>→</span>';
+            contactSubmit.innerHTML = 'Send Message <span class="forward" aria-hidden="true">→</span>';
         }
     });
 }

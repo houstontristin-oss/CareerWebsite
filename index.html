@@ -37,7 +37,7 @@
   <h2>About</h2>
   <p>I value simplicity and functionality in the software I build. I strive to break down complex problems into manageable pieces to write clean, maintainable code that others can easily understand and build upon.</p>
   <p>Through my academic, professional, and team-based experiences, I’ve developed an appreciation for collaboration, thoughtful design, and continuous improvement. I’m currently seeking a full-time software engineering position where I can contribute to meaningful projects and continue growing as a developer.</p>
-  <a href="about.html">More about me →</a>
+  <a href="about.html">More about me <span class="forward" aria-hidden="true">→</span></a>
 </section>
 <section id="projects">
   <h2>Selected work</h2>
@@ -63,6 +63,7 @@
   </a>
   <details class="more-work">
     <summary><span class="show-label">Show all ↓</span><span class="hide-label">Show less ↑</span></summary>
+    <div class="work-reveal">
     <a class="project" href="projects/career-website.html">
       <h3>Full-Stack Portfolio</h3>
       <p>I built the site you’re on and a separate API that validates contact messages and tracks delivery errors.</p>
@@ -88,13 +89,14 @@
       <p>I worked on the hex board, animated dice and turn displays while my teammates built the game logic.</p>
       <small>Python · Arcade · Team development</small>
     </a>
-    <a href="projects.html">Browse the project gallery →</a>
+    <a href="projects.html">Browse the project gallery <span class="forward" aria-hidden="true">→</span></a>
+    </div>
   </details>
 </section>
 <section id="resume">
   <h2>Résumé</h2>
   <p>My background in software development, team projects and member services.</p>
-  <div class="links"><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">View résumé →</a><a href="assets/Tristin-Resume.pdf" download="Tristin-Houston-Resume.pdf">Download PDF ↓</a></div>
+  <div class="links"><a href="assets/Tristin-Resume.pdf" target="_blank" rel="noopener">View résumé <span class="forward" aria-hidden="true">→</span></a><a href="assets/Tristin-Resume.pdf" download="Tristin-Houston-Resume.pdf">Download PDF ↓</a></div>
 </section>
 <section id="contact">
   <h2>Contact</h2>
@@ -103,7 +105,7 @@
                 id="contact-form-toggle"
                 aria-expanded="false"
                 aria-controls="contact-form-container">
-            Get In Touch <span>→</span>
+            Get In Touch <span class="forward" aria-hidden="true">→</span>
         </button>
 
         <div id="contact-form-container" hidden>
@@ -152,7 +154,7 @@
 
                 <button type="submit" class="button button-primary"
                         id="contact-submit">
-                    Send Message <span>→</span>
+                    Send Message <span class="forward" aria-hidden="true">→</span>
                 </button>
 
                 <p id="contact-status" class="contact-status"

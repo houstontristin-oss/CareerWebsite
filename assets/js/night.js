@@ -7,7 +7,29 @@
   let w, h, x, y, target, frame, last, time = 0;
   let visible = true;
 
-  // Seeded scenery stays still between wing beats.
+  // Keep the rear ridges cached and give only the nearest trees flexible crowns.
+  const trees = [];
+  function wind(dt) {
+    const vx = speed*Math.cos(heading);
+    for (const tree of trees) {
+      const dx = (tree.base-x)/48;
+      const dy = (tree.ridge-tree.size-y)/36;
+      const gust = Math.exp(-dx*dx-dy*dy)*Math.max(-1,Math.min(1,vx/130));
+      // Damped spring with a fixed trunk. Tall trees respond more strongly.
+      tree.velocity += (115*(gust*tree.size*.48-tree.bend)-12*tree.velocity)*dt;
+      tree.bend += tree.velocity*dt;
+    }
+  }
+  function paintTrees() {
+    ctx.fillStyle = '#191a1d';
+    for (const {base,ridge,size,bend} of trees) {
+      for (let j=0;j<size;j++) {
+        const radius = Math.floor(j*.21*(j%4===0 ? .6 : 1));
+        const offset = Math.round(bend*(1-j/size)**2*2)/2;
+        ctx.fillRect(base+offset-radius,ridge-size+j,2*radius+1,1);
+      }
+    }
+  }
   function landscape() {
     w = sky.width = Math.round(sky.clientWidth / 2);
     h = sky.height = Math.round(sky.clientHeight / 2);
@@ -21,6 +43,7 @@
     const mirror = document.querySelector('#mirror');
     mirror.width = w;
     mirror.height = h;
+    trees.length = 0;
     drawScenery(bg, true);
     drawScenery(mirror.getContext('2d'), false);
     paint();
@@ -67,6 +90,10 @@
         bg.fillRect(i,ridge,1,h);
         if(k>=2 && random()<.26) {
           const size = Math.round((.25+random())*(k===3?15:7));
+          if (moonlit && k===3) {
+            trees.push({base:i,ridge,size,bend:0,velocity:0});
+            continue;
+          }
           for(let j=0;j<size;j++) {
             const r = Math.floor(j*.21*(j%4===0?.6:1));
             bg.fillRect(i-r,ridge-size+j,1+r*2,1);
@@ -140,6 +167,7 @@
   // same smoothed tangent, so the chest stays continuous in a turn.
   function paint() {
     ctx.clearRect(0,0,w,h);
+    paintTrees();
     const spine = joints.map((p,i) => {
       const a=joints[Math.max(0,i-2)], b=joints[Math.min(i+2,joints.length-1)];
       const angle=Math.atan2(a.y-b.y,a.x-b.x);
@@ -264,7 +292,10 @@
     last = now;
     // Keep fast pointer motion stable even on slower displays.
     const steps = Math.max(1,Math.ceil(dt*180));
-    for (let i=0;i<steps;i++) advance(dt/steps);
+    for (let i=0;i<steps;i++) {
+      advance(dt/steps);
+      wind(dt/steps);
+    }
     paint();
     frame = requestAnimationFrame(tick);
   }
