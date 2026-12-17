@@ -30,7 +30,7 @@ def intercept(route):
 
 
 with sync_playwright() as engine:
-    browser = engine.chromium.launch()
+    browser = engine.chromium.launch(channel="chrome")
     page = browser.new_page(reduced_motion="reduce", service_workers="block")
     page.route("**/*", intercept)
     page.on("pageerror", lambda error: errors.append(str(error)))
