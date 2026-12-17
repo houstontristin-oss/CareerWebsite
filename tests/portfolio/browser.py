@@ -43,6 +43,12 @@ with sync_playwright() as engine:
                 expect(page.locator(".bench")).to_be_visible()
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             assert overflow <= 1, (path, width, overflow)
+            if path == "projects.html":
+                first = page.locator(".project-image img").first
+                expect(first).to_have_attribute("fetchpriority", "high")
+                assert first.evaluate("img => img.complete && img.naturalWidth > 0")
+                if width == 320:
+                    assert first.evaluate("img => img.currentSrc.endsWith('-480.webp')")
             if path == "about.html":
                 page.keyboard.press("Tab")
                 expect(page.locator(".skip")).to_be_focused()
